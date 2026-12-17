@@ -1,0 +1,2645 @@
+{
+  "meta": {
+    "titulo": "Pronostico WRF para el 17/12/2026 - San Juan, Argentina",
+    "caso": "2026-12-16_12z",
+    "fecha_objetivo_local": "2026-12-17",
+    "zona_horaria": "ART (UTC-3)",
+    "huso_local_h": -3,
+    "ciclo_gfs_utc": "2026-12-16T12:00:00Z",
+    "t0_utc": "2026-12-17T00:00:00Z",
+    "asimilacion_h": 12,
+    "pronostico_libre_h": 27,
+    "run_hours": 39,
+    "estado": "EJECUTADO",
+    "fuente_gfs": "aws",
+    "resolucion_gfs": "0p50",
+    "modelo": "WRF 4.5, 15 km, 80x60, 35 niveles",
+    "holdout": true,
+    "estaciones_asimiladas": [
+      "CUESTA_Viento",
+      "ECOHUMUS",
+      "PUNTA_NEGRA",
+      "VALLE_FERTIL"
+    ],
+    "estaciones_excluidas": {
+      "INTA_POCITO": 0,
+      "LOS_PIONEROS": 23
+    },
+    "n_horas": 24,
+    "generado_utc": "2026-12-17T14:36:02Z",
+    "informe_md": "pro_17122026.md",
+    "csv_dominio": "outputs/2026-12-16_12z/valores_pronostico_dominio.csv",
+    "csv_estaciones": "outputs/2026-12-16_12z/valores_pronostico_estaciones.csv"
+  },
+  "unidades": {
+    "t2_c": "grados Celsius",
+    "rh_pct": "porcentaje",
+    "psfc_hpa": "hectopascales",
+    "viento_10m_kmh": "kilometros por hora",
+    "direccion_grados": "grados meteorologicos de proveniencia",
+    "lluvia_acum_mm": "milimetros acumulados desde el inicio del modelo",
+    "lead_h": "horas desde t0"
+  },
+  "estaciones_catalogo": [
+    {
+      "nombre": "INTA_POCITO",
+      "lat": -31.65,
+      "lon": -68.5833,
+      "rol": "asimilacion"
+    },
+    {
+      "nombre": "ULLUM_EMBALSE",
+      "lat": -31.4667,
+      "lon": -68.6667,
+      "rol": "evaluacion"
+    },
+    {
+      "nombre": "ECOHUMUS",
+      "lat": -31.65,
+      "lon": -68.3,
+      "rol": "asimilacion"
+    },
+    {
+      "nombre": "PUNTA_NEGRA",
+      "lat": -31.5192,
+      "lon": -68.8178,
+      "rol": "asimilacion"
+    },
+    {
+      "nombre": "INTA_SANMARTIN",
+      "lat": -31.5,
+      "lon": -68.25,
+      "rol": "evaluacion"
+    },
+    {
+      "nombre": "VALLE_FERTIL",
+      "lat": -30.6335,
+      "lon": -67.4682,
+      "rol": "asimilacion"
+    },
+    {
+      "nombre": "LOS_PIONEROS",
+      "lat": -32.1234,
+      "lon": -67.1234,
+      "rol": "asimilacion"
+    },
+    {
+      "nombre": "CUESTA_Viento",
+      "lat": -30.1833,
+      "lon": -69.0667,
+      "rol": "asimilacion"
+    },
+    {
+      "nombre": "CARACOLES",
+      "lat": -31.5194,
+      "lon": -68.9851,
+      "rol": "evaluacion"
+    }
+  ],
+  "horas": [
+    {
+      "hora_local": "00:00",
+      "fecha_hora_local": "2026-12-17T00:00:00-03:00",
+      "fecha_hora_utc": "2026-12-17T03:00:00Z",
+      "lead_h": 3,
+      "fase": "pronostico_libre",
+      "dominio": {
+        "t2_c": {
+          "media": 19.87,
+          "min": -10.29,
+          "max": 30.79
+        },
+        "rh_pct": {
+          "media": 60.8,
+          "min": 18.4,
+          "max": 96.7
+        },
+        "psfc_hpa": {
+          "media": 924.3,
+          "min": 525.8,
+          "max": 1014.3
+        },
+        "viento_10m_kmh": {
+          "media": 16.7,
+          "max": 47.7
+        },
+        "lluvia_acum_mm": {
+          "media": 0.08,
+          "max": 6.8
+        }
+      },
+      "estaciones": {
+        "CARACOLES": {
+          "t2_c": 19.84,
+          "rh_pct": 57.8,
+          "psfc_hpa": 811.6,
+          "viento_kmh": 7.2,
+          "direccion_grados": 284,
+          "lluvia_acum_mm": 0.0
+        },
+        "CUESTA_Viento": {
+          "t2_c": 21.78,
+          "rh_pct": 48.4,
+          "psfc_hpa": 814.6,
+          "viento_kmh": 13.9,
+          "direccion_grados": 137,
+          "lluvia_acum_mm": 0.0
+        },
+        "ECOHUMUS": {
+          "t2_c": 28.87,
+          "rh_pct": 41.6,
+          "psfc_hpa": 940.0,
+          "viento_kmh": 6.8,
+          "direccion_grados": 287,
+          "lluvia_acum_mm": 0.1
+        },
+        "INTA_POCITO": {
+          "t2_c": 26.76,
+          "rh_pct": 44.8,
+          "psfc_hpa": 901.1,
+          "viento_kmh": 13.4,
+          "direccion_grados": 286,
+          "lluvia_acum_mm": 0.1
+        },
+        "INTA_SANMARTIN": {
+          "t2_c": 25.47,
+          "rh_pct": 46.6,
+          "psfc_hpa": 884.4,
+          "viento_kmh": 11.6,
+          "direccion_grados": 33,
+          "lluvia_acum_mm": 0.2
+        },
+        "LOS_PIONEROS": {
+          "t2_c": 24.83,
+          "rh_pct": 49.6,
+          "psfc_hpa": 932.9,
+          "viento_kmh": 14.0,
+          "direccion_grados": 26,
+          "lluvia_acum_mm": 0.0
+        },
+        "PUNTA_NEGRA": {
+          "t2_c": 24.38,
+          "rh_pct": 48.3,
+          "psfc_hpa": 867.7,
+          "viento_kmh": 9.8,
+          "direccion_grados": 280,
+          "lluvia_acum_mm": 0.3
+        },
+        "ULLUM_EMBALSE": {
+          "t2_c": 27.37,
+          "rh_pct": 44.1,
+          "psfc_hpa": 909.4,
+          "viento_kmh": 10.7,
+          "direccion_grados": 285,
+          "lluvia_acum_mm": 0.6
+        },
+        "VALLE_FERTIL": {
+          "t2_c": 26.16,
+          "rh_pct": 45.3,
+          "psfc_hpa": 909.4,
+          "viento_kmh": 4.6,
+          "direccion_grados": 256,
+          "lluvia_acum_mm": 3.7
+        }
+      }
+    },
+    {
+      "hora_local": "01:00",
+      "fecha_hora_local": "2026-12-17T01:00:00-03:00",
+      "fecha_hora_utc": "2026-12-17T04:00:00Z",
+      "lead_h": 4,
+      "fase": "pronostico_libre",
+      "dominio": {
+        "t2_c": {
+          "media": 19.41,
+          "min": -10.39,
+          "max": 30.17
+        },
+        "rh_pct": {
+          "media": 61.8,
+          "min": 19.3,
+          "max": 96.4
+        },
+        "psfc_hpa": {
+          "media": 923.8,
+          "min": 525.4,
+          "max": 1013.8
+        },
+        "viento_10m_kmh": {
+          "media": 16.2,
+          "max": 42.8
+        },
+        "lluvia_acum_mm": {
+          "media": 0.08,
+          "max": 6.8
+        }
+      },
+      "estaciones": {
+        "CARACOLES": {
+          "t2_c": 19.59,
+          "rh_pct": 55.6,
+          "psfc_hpa": 810.9,
+          "viento_kmh": 9.0,
+          "direccion_grados": 232,
+          "lluvia_acum_mm": 0.0
+        },
+        "CUESTA_Viento": {
+          "t2_c": 20.59,
+          "rh_pct": 56.7,
+          "psfc_hpa": 814.2,
+          "viento_kmh": 15.8,
+          "direccion_grados": 135,
+          "lluvia_acum_mm": 0.0
+        },
+        "ECOHUMUS": {
+          "t2_c": 28.75,
+          "rh_pct": 41.7,
+          "psfc_hpa": 939.4,
+          "viento_kmh": 2.8,
+          "direccion_grados": 273,
+          "lluvia_acum_mm": 0.1
+        },
+        "INTA_POCITO": {
+          "t2_c": 26.65,
+          "rh_pct": 43.8,
+          "psfc_hpa": 900.3,
+          "viento_kmh": 11.4,
+          "direccion_grados": 279,
+          "lluvia_acum_mm": 0.1
+        },
+        "INTA_SANMARTIN": {
+          "t2_c": 25.07,
+          "rh_pct": 47.1,
+          "psfc_hpa": 883.8,
+          "viento_kmh": 10.9,
+          "direccion_grados": 39,
+          "lluvia_acum_mm": 0.2
+        },
+        "LOS_PIONEROS": {
+          "t2_c": 24.16,
+          "rh_pct": 52.6,
+          "psfc_hpa": 932.1,
+          "viento_kmh": 14.1,
+          "direccion_grados": 25,
+          "lluvia_acum_mm": 0.0
+        },
+        "PUNTA_NEGRA": {
+          "t2_c": 24.35,
+          "rh_pct": 46.7,
+          "psfc_hpa": 866.8,
+          "viento_kmh": 9.4,
+          "direccion_grados": 260,
+          "lluvia_acum_mm": 0.3
+        },
+        "ULLUM_EMBALSE": {
+          "t2_c": 27.34,
+          "rh_pct": 43.2,
+          "psfc_hpa": 908.6,
+          "viento_kmh": 9.8,
+          "direccion_grados": 279,
+          "lluvia_acum_mm": 0.6
+        },
+        "VALLE_FERTIL": {
+          "t2_c": 25.84,
+          "rh_pct": 46.0,
+          "psfc_hpa": 908.9,
+          "viento_kmh": 4.4,
+          "direccion_grados": 267,
+          "lluvia_acum_mm": 3.7
+        }
+      }
+    },
+    {
+      "hora_local": "02:00",
+      "fecha_hora_local": "2026-12-17T02:00:00-03:00",
+      "fecha_hora_utc": "2026-12-17T05:00:00Z",
+      "lead_h": 5,
+      "fase": "pronostico_libre",
+      "dominio": {
+        "t2_c": {
+          "media": 19.02,
+          "min": -10.4,
+          "max": 29.8
+        },
+        "rh_pct": {
+          "media": 62.6,
+          "min": 18.8,
+          "max": 96.3
+        },
+        "psfc_hpa": {
+          "media": 923.3,
+          "min": 525.0,
+          "max": 1013.4
+        },
+        "viento_10m_kmh": {
+          "media": 16.0,
+          "max": 40.1
+        },
+        "lluvia_acum_mm": {
+          "media": 0.08,
+          "max": 6.8
+        }
+      },
+      "estaciones": {
+        "CARACOLES": {
+          "t2_c": 19.26,
+          "rh_pct": 54.0,
+          "psfc_hpa": 810.3,
+          "viento_kmh": 10.5,
+          "direccion_grados": 224,
+          "lluvia_acum_mm": 0.0
+        },
+        "CUESTA_Viento": {
+          "t2_c": 19.76,
+          "rh_pct": 60.3,
+          "psfc_hpa": 813.8,
+          "viento_kmh": 13.0,
+          "direccion_grados": 126,
+          "lluvia_acum_mm": 0.0
+        },
+        "ECOHUMUS": {
+          "t2_c": 28.55,
+          "rh_pct": 41.6,
+          "psfc_hpa": 938.9,
+          "viento_kmh": 2.9,
+          "direccion_grados": 119,
+          "lluvia_acum_mm": 0.1
+        },
+        "INTA_POCITO": {
+          "t2_c": 26.83,
+          "rh_pct": 42.5,
+          "psfc_hpa": 899.7,
+          "viento_kmh": 7.6,
+          "direccion_grados": 273,
+          "lluvia_acum_mm": 0.1
+        },
+        "INTA_SANMARTIN": {
+          "t2_c": 25.02,
+          "rh_pct": 46.0,
+          "psfc_hpa": 883.3,
+          "viento_kmh": 10.3,
+          "direccion_grados": 67,
+          "lluvia_acum_mm": 0.2
+        },
+        "LOS_PIONEROS": {
+          "t2_c": 23.5,
+          "rh_pct": 55.6,
+          "psfc_hpa": 931.6,
+          "viento_kmh": 13.8,
+          "direccion_grados": 25,
+          "lluvia_acum_mm": 0.0
+        },
+        "PUNTA_NEGRA": {
+          "t2_c": 24.19,
+          "rh_pct": 45.6,
+          "psfc_hpa": 866.2,
+          "viento_kmh": 9.4,
+          "direccion_grados": 235,
+          "lluvia_acum_mm": 0.3
+        },
+        "ULLUM_EMBALSE": {
+          "t2_c": 27.33,
+          "rh_pct": 42.6,
+          "psfc_hpa": 908.1,
+          "viento_kmh": 6.8,
+          "direccion_grados": 243,
+          "lluvia_acum_mm": 0.6
+        },
+        "VALLE_FERTIL": {
+          "t2_c": 25.36,
+          "rh_pct": 48.3,
+          "psfc_hpa": 908.6,
+          "viento_kmh": 1.5,
+          "direccion_grados": 242,
+          "lluvia_acum_mm": 3.7
+        }
+      }
+    },
+    {
+      "hora_local": "03:00",
+      "fecha_hora_local": "2026-12-17T03:00:00-03:00",
+      "fecha_hora_utc": "2026-12-17T06:00:00Z",
+      "lead_h": 6,
+      "fase": "pronostico_libre",
+      "dominio": {
+        "t2_c": {
+          "media": 18.64,
+          "min": -10.44,
+          "max": 29.41
+        },
+        "rh_pct": {
+          "media": 63.4,
+          "min": 17.2,
+          "max": 97.4
+        },
+        "psfc_hpa": {
+          "media": 922.8,
+          "min": 524.6,
+          "max": 1013.0
+        },
+        "viento_10m_kmh": {
+          "media": 16.0,
+          "max": 47.1
+        },
+        "lluvia_acum_mm": {
+          "media": 0.08,
+          "max": 6.8
+        }
+      },
+      "estaciones": {
+        "CARACOLES": {
+          "t2_c": 19.09,
+          "rh_pct": 51.1,
+          "psfc_hpa": 809.4,
+          "viento_kmh": 11.1,
+          "direccion_grados": 227,
+          "lluvia_acum_mm": 0.0
+        },
+        "CUESTA_Viento": {
+          "t2_c": 19.18,
+          "rh_pct": 61.3,
+          "psfc_hpa": 813.0,
+          "viento_kmh": 12.8,
+          "direccion_grados": 125,
+          "lluvia_acum_mm": 0.0
+        },
+        "ECOHUMUS": {
+          "t2_c": 27.92,
+          "rh_pct": 42.4,
+          "psfc_hpa": 938.1,
+          "viento_kmh": 6.9,
+          "direccion_grados": 111,
+          "lluvia_acum_mm": 0.1
+        },
+        "INTA_POCITO": {
+          "t2_c": 26.75,
+          "rh_pct": 42.3,
+          "psfc_hpa": 899.1,
+          "viento_kmh": 3.3,
+          "direccion_grados": 221,
+          "lluvia_acum_mm": 0.1
+        },
+        "INTA_SANMARTIN": {
+          "t2_c": 24.81,
+          "rh_pct": 45.5,
+          "psfc_hpa": 882.5,
+          "viento_kmh": 10.5,
+          "direccion_grados": 82,
+          "lluvia_acum_mm": 0.2
+        },
+        "LOS_PIONEROS": {
+          "t2_c": 23.0,
+          "rh_pct": 57.7,
+          "psfc_hpa": 931.0,
+          "viento_kmh": 12.9,
+          "direccion_grados": 24,
+          "lluvia_acum_mm": 0.0
+        },
+        "PUNTA_NEGRA": {
+          "t2_c": 23.94,
+          "rh_pct": 45.0,
+          "psfc_hpa": 865.5,
+          "viento_kmh": 7.3,
+          "direccion_grados": 228,
+          "lluvia_acum_mm": 0.3
+        },
+        "ULLUM_EMBALSE": {
+          "t2_c": 27.02,
+          "rh_pct": 43.0,
+          "psfc_hpa": 907.4,
+          "viento_kmh": 2.2,
+          "direccion_grados": 212,
+          "lluvia_acum_mm": 0.6
+        },
+        "VALLE_FERTIL": {
+          "t2_c": 24.73,
+          "rh_pct": 50.8,
+          "psfc_hpa": 908.0,
+          "viento_kmh": 2.4,
+          "direccion_grados": 170,
+          "lluvia_acum_mm": 3.7
+        }
+      }
+    },
+    {
+      "hora_local": "04:00",
+      "fecha_hora_local": "2026-12-17T04:00:00-03:00",
+      "fecha_hora_utc": "2026-12-17T07:00:00Z",
+      "lead_h": 7,
+      "fase": "pronostico_libre",
+      "dominio": {
+        "t2_c": {
+          "media": 18.32,
+          "min": -10.51,
+          "max": 28.93
+        },
+        "rh_pct": {
+          "media": 64.1,
+          "min": 16.1,
+          "max": 97.5
+        },
+        "psfc_hpa": {
+          "media": 922.6,
+          "min": 524.4,
+          "max": 1012.7
+        },
+        "viento_10m_kmh": {
+          "media": 16.1,
+          "max": 53.5
+        },
+        "lluvia_acum_mm": {
+          "media": 0.08,
+          "max": 6.8
+        }
+      },
+      "estaciones": {
+        "CARACOLES": {
+          "t2_c": 19.38,
+          "rh_pct": 47.4,
+          "psfc_hpa": 809.0,
+          "viento_kmh": 9.4,
+          "direccion_grados": 221,
+          "lluvia_acum_mm": 0.0
+        },
+        "CUESTA_Viento": {
+          "t2_c": 18.65,
+          "rh_pct": 61.6,
+          "psfc_hpa": 812.5,
+          "viento_kmh": 13.1,
+          "direccion_grados": 124,
+          "lluvia_acum_mm": 0.0
+        },
+        "ECOHUMUS": {
+          "t2_c": 27.32,
+          "rh_pct": 43.0,
+          "psfc_hpa": 937.8,
+          "viento_kmh": 8.7,
+          "direccion_grados": 97,
+          "lluvia_acum_mm": 0.1
+        },
+        "INTA_POCITO": {
+          "t2_c": 25.98,
+          "rh_pct": 44.2,
+          "psfc_hpa": 898.7,
+          "viento_kmh": 2.2,
+          "direccion_grados": 186,
+          "lluvia_acum_mm": 0.1
+        },
+        "INTA_SANMARTIN": {
+          "t2_c": 24.25,
+          "rh_pct": 46.0,
+          "psfc_hpa": 882.2,
+          "viento_kmh": 12.3,
+          "direccion_grados": 63,
+          "lluvia_acum_mm": 0.2
+        },
+        "LOS_PIONEROS": {
+          "t2_c": 22.69,
+          "rh_pct": 59.0,
+          "psfc_hpa": 930.7,
+          "viento_kmh": 12.4,
+          "direccion_grados": 31,
+          "lluvia_acum_mm": 0.0
+        },
+        "PUNTA_NEGRA": {
+          "t2_c": 23.85,
+          "rh_pct": 44.6,
+          "psfc_hpa": 865.1,
+          "viento_kmh": 3.7,
+          "direccion_grados": 217,
+          "lluvia_acum_mm": 0.3
+        },
+        "ULLUM_EMBALSE": {
+          "t2_c": 26.33,
+          "rh_pct": 44.6,
+          "psfc_hpa": 907.0,
+          "viento_kmh": 2.2,
+          "direccion_grados": 165,
+          "lluvia_acum_mm": 0.6
+        },
+        "VALLE_FERTIL": {
+          "t2_c": 24.02,
+          "rh_pct": 53.4,
+          "psfc_hpa": 907.6,
+          "viento_kmh": 3.7,
+          "direccion_grados": 184,
+          "lluvia_acum_mm": 3.7
+        }
+      }
+    },
+    {
+      "hora_local": "05:00",
+      "fecha_hora_local": "2026-12-17T05:00:00-03:00",
+      "fecha_hora_utc": "2026-12-17T08:00:00Z",
+      "lead_h": 8,
+      "fase": "pronostico_libre",
+      "dominio": {
+        "t2_c": {
+          "media": 18.01,
+          "min": -10.66,
+          "max": 28.5
+        },
+        "rh_pct": {
+          "media": 64.9,
+          "min": 14.4,
+          "max": 97.7
+        },
+        "psfc_hpa": {
+          "media": 922.5,
+          "min": 524.1,
+          "max": 1012.6
+        },
+        "viento_10m_kmh": {
+          "media": 16.2,
+          "max": 56.2
+        },
+        "lluvia_acum_mm": {
+          "media": 0.08,
+          "max": 6.8
+        }
+      },
+      "estaciones": {
+        "CARACOLES": {
+          "t2_c": 19.2,
+          "rh_pct": 47.3,
+          "psfc_hpa": 808.6,
+          "viento_kmh": 6.1,
+          "direccion_grados": 208,
+          "lluvia_acum_mm": 0.0
+        },
+        "CUESTA_Viento": {
+          "t2_c": 18.26,
+          "rh_pct": 60.7,
+          "psfc_hpa": 811.9,
+          "viento_kmh": 14.6,
+          "direccion_grados": 115,
+          "lluvia_acum_mm": 0.0
+        },
+        "ECOHUMUS": {
+          "t2_c": 26.67,
+          "rh_pct": 43.7,
+          "psfc_hpa": 937.4,
+          "viento_kmh": 7.8,
+          "direccion_grados": 101,
+          "lluvia_acum_mm": 0.1
+        },
+        "INTA_POCITO": {
+          "t2_c": 25.27,
+          "rh_pct": 46.4,
+          "psfc_hpa": 898.4,
+          "viento_kmh": 1.9,
+          "direccion_grados": 174,
+          "lluvia_acum_mm": 0.1
+        },
+        "INTA_SANMARTIN": {
+          "t2_c": 23.91,
+          "rh_pct": 46.2,
+          "psfc_hpa": 881.7,
+          "viento_kmh": 13.9,
+          "direccion_grados": 48,
+          "lluvia_acum_mm": 0.2
+        },
+        "LOS_PIONEROS": {
+          "t2_c": 22.32,
+          "rh_pct": 60.4,
+          "psfc_hpa": 930.3,
+          "viento_kmh": 11.7,
+          "direccion_grados": 42,
+          "lluvia_acum_mm": 0.0
+        },
+        "PUNTA_NEGRA": {
+          "t2_c": 22.96,
+          "rh_pct": 47.8,
+          "psfc_hpa": 864.8,
+          "viento_kmh": 0.8,
+          "direccion_grados": 153,
+          "lluvia_acum_mm": 0.3
+        },
+        "ULLUM_EMBALSE": {
+          "t2_c": 25.65,
+          "rh_pct": 46.5,
+          "psfc_hpa": 906.7,
+          "viento_kmh": 2.0,
+          "direccion_grados": 153,
+          "lluvia_acum_mm": 0.6
+        },
+        "VALLE_FERTIL": {
+          "t2_c": 23.17,
+          "rh_pct": 56.4,
+          "psfc_hpa": 907.2,
+          "viento_kmh": 5.2,
+          "direccion_grados": 213,
+          "lluvia_acum_mm": 3.7
+        }
+      }
+    },
+    {
+      "hora_local": "06:00",
+      "fecha_hora_local": "2026-12-17T06:00:00-03:00",
+      "fecha_hora_utc": "2026-12-17T09:00:00Z",
+      "lead_h": 9,
+      "fase": "pronostico_libre",
+      "dominio": {
+        "t2_c": {
+          "media": 17.72,
+          "min": -10.74,
+          "max": 28.05
+        },
+        "rh_pct": {
+          "media": 65.8,
+          "min": 12.7,
+          "max": 98.9
+        },
+        "psfc_hpa": {
+          "media": 922.4,
+          "min": 524.1,
+          "max": 1012.6
+        },
+        "viento_10m_kmh": {
+          "media": 16.3,
+          "max": 60.2
+        },
+        "lluvia_acum_mm": {
+          "media": 0.08,
+          "max": 6.8
+        }
+      },
+      "estaciones": {
+        "CARACOLES": {
+          "t2_c": 18.95,
+          "rh_pct": 48.2,
+          "psfc_hpa": 808.5,
+          "viento_kmh": 4.3,
+          "direccion_grados": 197,
+          "lluvia_acum_mm": 0.0
+        },
+        "CUESTA_Viento": {
+          "t2_c": 18.08,
+          "rh_pct": 57.2,
+          "psfc_hpa": 811.8,
+          "viento_kmh": 16.0,
+          "direccion_grados": 108,
+          "lluvia_acum_mm": 0.0
+        },
+        "ECOHUMUS": {
+          "t2_c": 26.51,
+          "rh_pct": 43.6,
+          "psfc_hpa": 937.4,
+          "viento_kmh": 5.4,
+          "direccion_grados": 127,
+          "lluvia_acum_mm": 0.1
+        },
+        "INTA_POCITO": {
+          "t2_c": 24.71,
+          "rh_pct": 48.3,
+          "psfc_hpa": 898.3,
+          "viento_kmh": 2.6,
+          "direccion_grados": 220,
+          "lluvia_acum_mm": 0.1
+        },
+        "INTA_SANMARTIN": {
+          "t2_c": 23.73,
+          "rh_pct": 46.4,
+          "psfc_hpa": 881.6,
+          "viento_kmh": 14.1,
+          "direccion_grados": 46,
+          "lluvia_acum_mm": 0.2
+        },
+        "LOS_PIONEROS": {
+          "t2_c": 21.81,
+          "rh_pct": 62.4,
+          "psfc_hpa": 930.3,
+          "viento_kmh": 12.1,
+          "direccion_grados": 42,
+          "lluvia_acum_mm": 0.0
+        },
+        "PUNTA_NEGRA": {
+          "t2_c": 22.34,
+          "rh_pct": 50.2,
+          "psfc_hpa": 864.6,
+          "viento_kmh": 1.1,
+          "direccion_grados": 119,
+          "lluvia_acum_mm": 0.3
+        },
+        "ULLUM_EMBALSE": {
+          "t2_c": 25.01,
+          "rh_pct": 48.2,
+          "psfc_hpa": 906.6,
+          "viento_kmh": 1.8,
+          "direccion_grados": 171,
+          "lluvia_acum_mm": 0.6
+        },
+        "VALLE_FERTIL": {
+          "t2_c": 22.73,
+          "rh_pct": 57.5,
+          "psfc_hpa": 907.2,
+          "viento_kmh": 6.4,
+          "direccion_grados": 230,
+          "lluvia_acum_mm": 3.7
+        }
+      }
+    },
+    {
+      "hora_local": "07:00",
+      "fecha_hora_local": "2026-12-17T07:00:00-03:00",
+      "fecha_hora_utc": "2026-12-17T10:00:00Z",
+      "lead_h": 10,
+      "fase": "pronostico_libre",
+      "dominio": {
+        "t2_c": {
+          "media": 18.47,
+          "min": -10.01,
+          "max": 28.82
+        },
+        "rh_pct": {
+          "media": 64.1,
+          "min": 11.8,
+          "max": 100.0
+        },
+        "psfc_hpa": {
+          "media": 922.7,
+          "min": 524.2,
+          "max": 1013.2
+        },
+        "viento_10m_kmh": {
+          "media": 16.3,
+          "max": 64.7
+        },
+        "lluvia_acum_mm": {
+          "media": 0.08,
+          "max": 6.8
+        }
+      },
+      "estaciones": {
+        "CARACOLES": {
+          "t2_c": 19.08,
+          "rh_pct": 48.2,
+          "psfc_hpa": 808.7,
+          "viento_kmh": 4.3,
+          "direccion_grados": 195,
+          "lluvia_acum_mm": 0.0
+        },
+        "CUESTA_Viento": {
+          "t2_c": 18.7,
+          "rh_pct": 51.8,
+          "psfc_hpa": 811.9,
+          "viento_kmh": 18.6,
+          "direccion_grados": 103,
+          "lluvia_acum_mm": 0.0
+        },
+        "ECOHUMUS": {
+          "t2_c": 26.95,
+          "rh_pct": 44.6,
+          "psfc_hpa": 937.8,
+          "viento_kmh": 5.6,
+          "direccion_grados": 167,
+          "lluvia_acum_mm": 0.1
+        },
+        "INTA_POCITO": {
+          "t2_c": 25.1,
+          "rh_pct": 48.2,
+          "psfc_hpa": 898.6,
+          "viento_kmh": 4.6,
+          "direccion_grados": 229,
+          "lluvia_acum_mm": 0.1
+        },
+        "INTA_SANMARTIN": {
+          "t2_c": 24.76,
+          "rh_pct": 44.7,
+          "psfc_hpa": 881.9,
+          "viento_kmh": 12.2,
+          "direccion_grados": 54,
+          "lluvia_acum_mm": 0.2
+        },
+        "LOS_PIONEROS": {
+          "t2_c": 23.02,
+          "rh_pct": 59.1,
+          "psfc_hpa": 930.6,
+          "viento_kmh": 13.4,
+          "direccion_grados": 37,
+          "lluvia_acum_mm": 0.0
+        },
+        "PUNTA_NEGRA": {
+          "t2_c": 22.73,
+          "rh_pct": 50.4,
+          "psfc_hpa": 864.9,
+          "viento_kmh": 1.6,
+          "direccion_grados": 146,
+          "lluvia_acum_mm": 0.3
+        },
+        "ULLUM_EMBALSE": {
+          "t2_c": 25.37,
+          "rh_pct": 47.8,
+          "psfc_hpa": 906.9,
+          "viento_kmh": 2.7,
+          "direccion_grados": 205,
+          "lluvia_acum_mm": 0.6
+        },
+        "VALLE_FERTIL": {
+          "t2_c": 23.43,
+          "rh_pct": 56.7,
+          "psfc_hpa": 907.5,
+          "viento_kmh": 6.1,
+          "direccion_grados": 242,
+          "lluvia_acum_mm": 3.7
+        }
+      }
+    },
+    {
+      "hora_local": "08:00",
+      "fecha_hora_local": "2026-12-17T08:00:00-03:00",
+      "fecha_hora_utc": "2026-12-17T11:00:00Z",
+      "lead_h": 11,
+      "fase": "pronostico_libre",
+      "dominio": {
+        "t2_c": {
+          "media": 19.98,
+          "min": -8.16,
+          "max": 31.1
+        },
+        "rh_pct": {
+          "media": 59.7,
+          "min": 10.3,
+          "max": 96.0
+        },
+        "psfc_hpa": {
+          "media": 922.9,
+          "min": 524.5,
+          "max": 1014.0
+        },
+        "viento_10m_kmh": {
+          "media": 16.8,
+          "max": 64.9
+        },
+        "lluvia_acum_mm": {
+          "media": 0.09,
+          "max": 6.8
+        }
+      },
+      "estaciones": {
+        "CARACOLES": {
+          "t2_c": 20.4,
+          "rh_pct": 41.6,
+          "psfc_hpa": 808.7,
+          "viento_kmh": 3.4,
+          "direccion_grados": 150,
+          "lluvia_acum_mm": 0.0
+        },
+        "CUESTA_Viento": {
+          "t2_c": 21.01,
+          "rh_pct": 43.9,
+          "psfc_hpa": 811.7,
+          "viento_kmh": 20.3,
+          "direccion_grados": 104,
+          "lluvia_acum_mm": 0.0
+        },
+        "ECOHUMUS": {
+          "t2_c": 29.12,
+          "rh_pct": 38.9,
+          "psfc_hpa": 937.9,
+          "viento_kmh": 5.0,
+          "direccion_grados": 204,
+          "lluvia_acum_mm": 0.1
+        },
+        "INTA_POCITO": {
+          "t2_c": 26.43,
+          "rh_pct": 44.1,
+          "psfc_hpa": 898.7,
+          "viento_kmh": 2.7,
+          "direccion_grados": 212,
+          "lluvia_acum_mm": 0.1
+        },
+        "INTA_SANMARTIN": {
+          "t2_c": 26.88,
+          "rh_pct": 39.4,
+          "psfc_hpa": 881.9,
+          "viento_kmh": 6.4,
+          "direccion_grados": 97,
+          "lluvia_acum_mm": 0.2
+        },
+        "LOS_PIONEROS": {
+          "t2_c": 25.39,
+          "rh_pct": 51.2,
+          "psfc_hpa": 930.6,
+          "viento_kmh": 17.1,
+          "direccion_grados": 25,
+          "lluvia_acum_mm": 0.0
+        },
+        "PUNTA_NEGRA": {
+          "t2_c": 24.2,
+          "rh_pct": 44.6,
+          "psfc_hpa": 865.0,
+          "viento_kmh": 3.0,
+          "direccion_grados": 112,
+          "lluvia_acum_mm": 0.3
+        },
+        "ULLUM_EMBALSE": {
+          "t2_c": 26.79,
+          "rh_pct": 43.3,
+          "psfc_hpa": 907.1,
+          "viento_kmh": 2.0,
+          "direccion_grados": 194,
+          "lluvia_acum_mm": 0.6
+        },
+        "VALLE_FERTIL": {
+          "t2_c": 24.78,
+          "rh_pct": 51.4,
+          "psfc_hpa": 907.4,
+          "viento_kmh": 3.4,
+          "direccion_grados": 278,
+          "lluvia_acum_mm": 3.7
+        }
+      }
+    },
+    {
+      "hora_local": "09:00",
+      "fecha_hora_local": "2026-12-17T09:00:00-03:00",
+      "fecha_hora_utc": "2026-12-17T12:00:00Z",
+      "lead_h": 12,
+      "fase": "pronostico_libre",
+      "dominio": {
+        "t2_c": {
+          "media": 21.57,
+          "min": -7.53,
+          "max": 33.21
+        },
+        "rh_pct": {
+          "media": 55.6,
+          "min": 9.4,
+          "max": 95.8
+        },
+        "psfc_hpa": {
+          "media": 923.1,
+          "min": 524.6,
+          "max": 1014.7
+        },
+        "viento_10m_kmh": {
+          "media": 17.8,
+          "max": 63.6
+        },
+        "lluvia_acum_mm": {
+          "media": 0.1,
+          "max": 6.8
+        }
+      },
+      "estaciones": {
+        "CARACOLES": {
+          "t2_c": 22.54,
+          "rh_pct": 31.7,
+          "psfc_hpa": 808.6,
+          "viento_kmh": 5.9,
+          "direccion_grados": 94,
+          "lluvia_acum_mm": 0.0
+        },
+        "CUESTA_Viento": {
+          "t2_c": 23.13,
+          "rh_pct": 37.8,
+          "psfc_hpa": 811.4,
+          "viento_kmh": 24.6,
+          "direccion_grados": 102,
+          "lluvia_acum_mm": 0.0
+        },
+        "ECOHUMUS": {
+          "t2_c": 31.47,
+          "rh_pct": 34.0,
+          "psfc_hpa": 937.9,
+          "viento_kmh": 6.4,
+          "direccion_grados": 221,
+          "lluvia_acum_mm": 0.1
+        },
+        "INTA_POCITO": {
+          "t2_c": 28.06,
+          "rh_pct": 39.9,
+          "psfc_hpa": 898.7,
+          "viento_kmh": 5.1,
+          "direccion_grados": 58,
+          "lluvia_acum_mm": 0.1
+        },
+        "INTA_SANMARTIN": {
+          "t2_c": 28.09,
+          "rh_pct": 36.5,
+          "psfc_hpa": 882.0,
+          "viento_kmh": 2.5,
+          "direccion_grados": 265,
+          "lluvia_acum_mm": 0.2
+        },
+        "LOS_PIONEROS": {
+          "t2_c": 28.03,
+          "rh_pct": 43.5,
+          "psfc_hpa": 930.5,
+          "viento_kmh": 19.2,
+          "direccion_grados": 19,
+          "lluvia_acum_mm": 0.0
+        },
+        "PUNTA_NEGRA": {
+          "t2_c": 26.17,
+          "rh_pct": 38.5,
+          "psfc_hpa": 864.9,
+          "viento_kmh": 8.8,
+          "direccion_grados": 68,
+          "lluvia_acum_mm": 0.3
+        },
+        "ULLUM_EMBALSE": {
+          "t2_c": 28.66,
+          "rh_pct": 38.8,
+          "psfc_hpa": 907.0,
+          "viento_kmh": 4.3,
+          "direccion_grados": 80,
+          "lluvia_acum_mm": 0.6
+        },
+        "VALLE_FERTIL": {
+          "t2_c": 26.41,
+          "rh_pct": 46.3,
+          "psfc_hpa": 906.9,
+          "viento_kmh": 4.8,
+          "direccion_grados": 7,
+          "lluvia_acum_mm": 3.7
+        }
+      }
+    },
+    {
+      "hora_local": "10:00",
+      "fecha_hora_local": "2026-12-17T10:00:00-03:00",
+      "fecha_hora_utc": "2026-12-17T13:00:00Z",
+      "lead_h": 13,
+      "fase": "pronostico_libre",
+      "dominio": {
+        "t2_c": {
+          "media": 22.84,
+          "min": -6.96,
+          "max": 34.77
+        },
+        "rh_pct": {
+          "media": 52.6,
+          "min": 8.5,
+          "max": 95.9
+        },
+        "psfc_hpa": {
+          "media": 923.0,
+          "min": 524.8,
+          "max": 1014.8
+        },
+        "viento_10m_kmh": {
+          "media": 18.6,
+          "max": 66.9
+        },
+        "lluvia_acum_mm": {
+          "media": 0.11,
+          "max": 6.8
+        }
+      },
+      "estaciones": {
+        "CARACOLES": {
+          "t2_c": 24.12,
+          "rh_pct": 28.9,
+          "psfc_hpa": 808.6,
+          "viento_kmh": 10.7,
+          "direccion_grados": 82,
+          "lluvia_acum_mm": 0.0
+        },
+        "CUESTA_Viento": {
+          "t2_c": 24.58,
+          "rh_pct": 33.6,
+          "psfc_hpa": 811.2,
+          "viento_kmh": 25.1,
+          "direccion_grados": 105,
+          "lluvia_acum_mm": 0.0
+        },
+        "ECOHUMUS": {
+          "t2_c": 33.19,
+          "rh_pct": 30.7,
+          "psfc_hpa": 937.7,
+          "viento_kmh": 6.3,
+          "direccion_grados": 204,
+          "lluvia_acum_mm": 0.1
+        },
+        "INTA_POCITO": {
+          "t2_c": 29.67,
+          "rh_pct": 35.7,
+          "psfc_hpa": 898.5,
+          "viento_kmh": 10.7,
+          "direccion_grados": 66,
+          "lluvia_acum_mm": 0.1
+        },
+        "INTA_SANMARTIN": {
+          "t2_c": 29.11,
+          "rh_pct": 34.8,
+          "psfc_hpa": 882.0,
+          "viento_kmh": 5.5,
+          "direccion_grados": 243,
+          "lluvia_acum_mm": 0.2
+        },
+        "LOS_PIONEROS": {
+          "t2_c": 29.79,
+          "rh_pct": 37.5,
+          "psfc_hpa": 930.4,
+          "viento_kmh": 14.0,
+          "direccion_grados": 40,
+          "lluvia_acum_mm": 0.0
+        },
+        "PUNTA_NEGRA": {
+          "t2_c": 27.94,
+          "rh_pct": 34.4,
+          "psfc_hpa": 864.7,
+          "viento_kmh": 15.3,
+          "direccion_grados": 67,
+          "lluvia_acum_mm": 0.3
+        },
+        "ULLUM_EMBALSE": {
+          "t2_c": 30.63,
+          "rh_pct": 33.7,
+          "psfc_hpa": 906.8,
+          "viento_kmh": 10.7,
+          "direccion_grados": 66,
+          "lluvia_acum_mm": 0.6
+        },
+        "VALLE_FERTIL": {
+          "t2_c": 28.11,
+          "rh_pct": 41.8,
+          "psfc_hpa": 906.8,
+          "viento_kmh": 7.8,
+          "direccion_grados": 37,
+          "lluvia_acum_mm": 3.7
+        }
+      }
+    },
+    {
+      "hora_local": "11:00",
+      "fecha_hora_local": "2026-12-17T11:00:00-03:00",
+      "fecha_hora_utc": "2026-12-17T14:00:00Z",
+      "lead_h": 14,
+      "fase": "pronostico_libre",
+      "dominio": {
+        "t2_c": {
+          "media": 23.86,
+          "min": -6.41,
+          "max": 35.97
+        },
+        "rh_pct": {
+          "media": 50.6,
+          "min": 7.0,
+          "max": 95.7
+        },
+        "psfc_hpa": {
+          "media": 922.9,
+          "min": 524.9,
+          "max": 1014.9
+        },
+        "viento_10m_kmh": {
+          "media": 19.5,
+          "max": 71.8
+        },
+        "lluvia_acum_mm": {
+          "media": 0.13,
+          "max": 8.1
+        }
+      },
+      "estaciones": {
+        "CARACOLES": {
+          "t2_c": 25.81,
+          "rh_pct": 24.1,
+          "psfc_hpa": 808.3,
+          "viento_kmh": 15.6,
+          "direccion_grados": 51,
+          "lluvia_acum_mm": 0.0
+        },
+        "CUESTA_Viento": {
+          "t2_c": 25.8,
+          "rh_pct": 31.0,
+          "psfc_hpa": 811.3,
+          "viento_kmh": 25.2,
+          "direccion_grados": 111,
+          "lluvia_acum_mm": 0.0
+        },
+        "ECOHUMUS": {
+          "t2_c": 34.86,
+          "rh_pct": 27.0,
+          "psfc_hpa": 937.4,
+          "viento_kmh": 3.5,
+          "direccion_grados": 171,
+          "lluvia_acum_mm": 0.1
+        },
+        "INTA_POCITO": {
+          "t2_c": 31.24,
+          "rh_pct": 31.0,
+          "psfc_hpa": 898.4,
+          "viento_kmh": 13.2,
+          "direccion_grados": 72,
+          "lluvia_acum_mm": 0.1
+        },
+        "INTA_SANMARTIN": {
+          "t2_c": 30.15,
+          "rh_pct": 32.4,
+          "psfc_hpa": 881.9,
+          "viento_kmh": 5.9,
+          "direccion_grados": 247,
+          "lluvia_acum_mm": 0.2
+        },
+        "LOS_PIONEROS": {
+          "t2_c": 31.14,
+          "rh_pct": 34.4,
+          "psfc_hpa": 930.2,
+          "viento_kmh": 12.7,
+          "direccion_grados": 43,
+          "lluvia_acum_mm": 0.0
+        },
+        "PUNTA_NEGRA": {
+          "t2_c": 29.55,
+          "rh_pct": 29.5,
+          "psfc_hpa": 864.5,
+          "viento_kmh": 20.1,
+          "direccion_grados": 65,
+          "lluvia_acum_mm": 0.3
+        },
+        "ULLUM_EMBALSE": {
+          "t2_c": 32.42,
+          "rh_pct": 29.2,
+          "psfc_hpa": 906.5,
+          "viento_kmh": 14.7,
+          "direccion_grados": 64,
+          "lluvia_acum_mm": 0.6
+        },
+        "VALLE_FERTIL": {
+          "t2_c": 29.88,
+          "rh_pct": 37.3,
+          "psfc_hpa": 906.6,
+          "viento_kmh": 11.4,
+          "direccion_grados": 48,
+          "lluvia_acum_mm": 3.7
+        }
+      }
+    },
+    {
+      "hora_local": "12:00",
+      "fecha_hora_local": "2026-12-17T12:00:00-03:00",
+      "fecha_hora_utc": "2026-12-17T15:00:00Z",
+      "lead_h": 15,
+      "fase": "pronostico_libre",
+      "dominio": {
+        "t2_c": {
+          "media": 24.66,
+          "min": -5.8,
+          "max": 37.19
+        },
+        "rh_pct": {
+          "media": 49.2,
+          "min": 6.4,
+          "max": 96.7
+        },
+        "psfc_hpa": {
+          "media": 922.7,
+          "min": 525.1,
+          "max": 1015.0
+        },
+        "viento_10m_kmh": {
+          "media": 20.6,
+          "max": 74.7
+        },
+        "lluvia_acum_mm": {
+          "media": 0.17,
+          "max": 11.0
+        }
+      },
+      "estaciones": {
+        "CARACOLES": {
+          "t2_c": 27.18,
+          "rh_pct": 19.3,
+          "psfc_hpa": 807.9,
+          "viento_kmh": 8.9,
+          "direccion_grados": 34,
+          "lluvia_acum_mm": 0.0
+        },
+        "CUESTA_Viento": {
+          "t2_c": 26.89,
+          "rh_pct": 28.7,
+          "psfc_hpa": 810.8,
+          "viento_kmh": 28.0,
+          "direccion_grados": 99,
+          "lluvia_acum_mm": 0.0
+        },
+        "ECOHUMUS": {
+          "t2_c": 36.2,
+          "rh_pct": 24.1,
+          "psfc_hpa": 936.7,
+          "viento_kmh": 6.4,
+          "direccion_grados": 150,
+          "lluvia_acum_mm": 0.1
+        },
+        "INTA_POCITO": {
+          "t2_c": 32.82,
+          "rh_pct": 25.1,
+          "psfc_hpa": 897.8,
+          "viento_kmh": 16.0,
+          "direccion_grados": 98,
+          "lluvia_acum_mm": 0.1
+        },
+        "INTA_SANMARTIN": {
+          "t2_c": 31.32,
+          "rh_pct": 29.1,
+          "psfc_hpa": 881.4,
+          "viento_kmh": 6.2,
+          "direccion_grados": 239,
+          "lluvia_acum_mm": 0.2
+        },
+        "LOS_PIONEROS": {
+          "t2_c": 32.4,
+          "rh_pct": 32.0,
+          "psfc_hpa": 929.8,
+          "viento_kmh": 11.3,
+          "direccion_grados": 39,
+          "lluvia_acum_mm": 0.0
+        },
+        "PUNTA_NEGRA": {
+          "t2_c": 31.2,
+          "rh_pct": 23.2,
+          "psfc_hpa": 863.8,
+          "viento_kmh": 22.3,
+          "direccion_grados": 71,
+          "lluvia_acum_mm": 0.3
+        },
+        "ULLUM_EMBALSE": {
+          "t2_c": 33.87,
+          "rh_pct": 25.1,
+          "psfc_hpa": 905.9,
+          "viento_kmh": 17.3,
+          "direccion_grados": 83,
+          "lluvia_acum_mm": 0.6
+        },
+        "VALLE_FERTIL": {
+          "t2_c": 31.23,
+          "rh_pct": 33.8,
+          "psfc_hpa": 906.2,
+          "viento_kmh": 12.3,
+          "direccion_grados": 60,
+          "lluvia_acum_mm": 3.7
+        }
+      }
+    },
+    {
+      "hora_local": "13:00",
+      "fecha_hora_local": "2026-12-17T13:00:00-03:00",
+      "fecha_hora_utc": "2026-12-17T16:00:00Z",
+      "lead_h": 16,
+      "fase": "pronostico_libre",
+      "dominio": {
+        "t2_c": {
+          "media": 25.3,
+          "min": -5.73,
+          "max": 38.61
+        },
+        "rh_pct": {
+          "media": 48.4,
+          "min": 5.7,
+          "max": 96.8
+        },
+        "psfc_hpa": {
+          "media": 922.3,
+          "min": 525.1,
+          "max": 1015.1
+        },
+        "viento_10m_kmh": {
+          "media": 21.4,
+          "max": 75.0
+        },
+        "lluvia_acum_mm": {
+          "media": 0.21,
+          "max": 12.9
+        }
+      },
+      "estaciones": {
+        "CARACOLES": {
+          "t2_c": 28.05,
+          "rh_pct": 15.8,
+          "psfc_hpa": 807.8,
+          "viento_kmh": 8.1,
+          "direccion_grados": 271,
+          "lluvia_acum_mm": 0.0
+        },
+        "CUESTA_Viento": {
+          "t2_c": 28.0,
+          "rh_pct": 25.9,
+          "psfc_hpa": 810.3,
+          "viento_kmh": 28.8,
+          "direccion_grados": 96,
+          "lluvia_acum_mm": 0.0
+        },
+        "ECOHUMUS": {
+          "t2_c": 37.48,
+          "rh_pct": 19.0,
+          "psfc_hpa": 936.0,
+          "viento_kmh": 11.6,
+          "direccion_grados": 165,
+          "lluvia_acum_mm": 0.1
+        },
+        "INTA_POCITO": {
+          "t2_c": 33.91,
+          "rh_pct": 19.1,
+          "psfc_hpa": 897.0,
+          "viento_kmh": 15.4,
+          "direccion_grados": 104,
+          "lluvia_acum_mm": 0.1
+        },
+        "INTA_SANMARTIN": {
+          "t2_c": 32.47,
+          "rh_pct": 23.7,
+          "psfc_hpa": 880.8,
+          "viento_kmh": 7.8,
+          "direccion_grados": 210,
+          "lluvia_acum_mm": 0.2
+        },
+        "LOS_PIONEROS": {
+          "t2_c": 33.55,
+          "rh_pct": 29.3,
+          "psfc_hpa": 929.1,
+          "viento_kmh": 8.1,
+          "direccion_grados": 32,
+          "lluvia_acum_mm": 0.0
+        },
+        "PUNTA_NEGRA": {
+          "t2_c": 33.03,
+          "rh_pct": 16.4,
+          "psfc_hpa": 863.2,
+          "viento_kmh": 14.2,
+          "direccion_grados": 69,
+          "lluvia_acum_mm": 0.3
+        },
+        "ULLUM_EMBALSE": {
+          "t2_c": 35.51,
+          "rh_pct": 18.5,
+          "psfc_hpa": 905.1,
+          "viento_kmh": 17.4,
+          "direccion_grados": 95,
+          "lluvia_acum_mm": 0.6
+        },
+        "VALLE_FERTIL": {
+          "t2_c": 32.35,
+          "rh_pct": 31.3,
+          "psfc_hpa": 905.5,
+          "viento_kmh": 12.9,
+          "direccion_grados": 57,
+          "lluvia_acum_mm": 3.7
+        }
+      }
+    },
+    {
+      "hora_local": "14:00",
+      "fecha_hora_local": "2026-12-17T14:00:00-03:00",
+      "fecha_hora_utc": "2026-12-17T17:00:00Z",
+      "lead_h": 17,
+      "fase": "pronostico_libre",
+      "dominio": {
+        "t2_c": {
+          "media": 25.86,
+          "min": -5.47,
+          "max": 39.91
+        },
+        "rh_pct": {
+          "media": 48.0,
+          "min": 5.6,
+          "max": 98.2
+        },
+        "psfc_hpa": {
+          "media": 922.0,
+          "min": 525.1,
+          "max": 1015.2
+        },
+        "viento_10m_kmh": {
+          "media": 22.2,
+          "max": 73.9
+        },
+        "lluvia_acum_mm": {
+          "media": 0.26,
+          "max": 13.9
+        }
+      },
+      "estaciones": {
+        "CARACOLES": {
+          "t2_c": 28.49,
+          "rh_pct": 15.0,
+          "psfc_hpa": 807.7,
+          "viento_kmh": 25.3,
+          "direccion_grados": 250,
+          "lluvia_acum_mm": 0.0
+        },
+        "CUESTA_Viento": {
+          "t2_c": 29.88,
+          "rh_pct": 20.3,
+          "psfc_hpa": 809.9,
+          "viento_kmh": 26.4,
+          "direccion_grados": 102,
+          "lluvia_acum_mm": 0.0
+        },
+        "ECOHUMUS": {
+          "t2_c": 38.45,
+          "rh_pct": 15.4,
+          "psfc_hpa": 935.4,
+          "viento_kmh": 17.1,
+          "direccion_grados": 163,
+          "lluvia_acum_mm": 0.1
+        },
+        "INTA_POCITO": {
+          "t2_c": 35.72,
+          "rh_pct": 14.1,
+          "psfc_hpa": 896.2,
+          "viento_kmh": 6.3,
+          "direccion_grados": 128,
+          "lluvia_acum_mm": 0.1
+        },
+        "INTA_SANMARTIN": {
+          "t2_c": 33.28,
+          "rh_pct": 20.3,
+          "psfc_hpa": 880.4,
+          "viento_kmh": 12.9,
+          "direccion_grados": 194,
+          "lluvia_acum_mm": 0.2
+        },
+        "LOS_PIONEROS": {
+          "t2_c": 34.52,
+          "rh_pct": 27.9,
+          "psfc_hpa": 928.4,
+          "viento_kmh": 6.3,
+          "direccion_grados": 36,
+          "lluvia_acum_mm": 0.0
+        },
+        "PUNTA_NEGRA": {
+          "t2_c": 33.83,
+          "rh_pct": 13.2,
+          "psfc_hpa": 862.8,
+          "viento_kmh": 2.2,
+          "direccion_grados": 220,
+          "lluvia_acum_mm": 0.3
+        },
+        "ULLUM_EMBALSE": {
+          "t2_c": 37.11,
+          "rh_pct": 14.1,
+          "psfc_hpa": 904.2,
+          "viento_kmh": 15.1,
+          "direccion_grados": 106,
+          "lluvia_acum_mm": 0.6
+        },
+        "VALLE_FERTIL": {
+          "t2_c": 33.49,
+          "rh_pct": 28.6,
+          "psfc_hpa": 904.7,
+          "viento_kmh": 14.3,
+          "direccion_grados": 51,
+          "lluvia_acum_mm": 3.7
+        }
+      }
+    },
+    {
+      "hora_local": "15:00",
+      "fecha_hora_local": "2026-12-17T15:00:00-03:00",
+      "fecha_hora_utc": "2026-12-17T18:00:00Z",
+      "lead_h": 18,
+      "fase": "pronostico_libre",
+      "dominio": {
+        "t2_c": {
+          "media": 26.24,
+          "min": -5.29,
+          "max": 40.92
+        },
+        "rh_pct": {
+          "media": 48.1,
+          "min": 5.6,
+          "max": 98.8
+        },
+        "psfc_hpa": {
+          "media": 921.7,
+          "min": 525.3,
+          "max": 1015.3
+        },
+        "viento_10m_kmh": {
+          "media": 22.7,
+          "max": 65.1
+        },
+        "lluvia_acum_mm": {
+          "media": 0.31,
+          "max": 14.2
+        }
+      },
+      "estaciones": {
+        "CARACOLES": {
+          "t2_c": 29.44,
+          "rh_pct": 18.9,
+          "psfc_hpa": 807.3,
+          "viento_kmh": 19.9,
+          "direccion_grados": 250,
+          "lluvia_acum_mm": 0.0
+        },
+        "CUESTA_Viento": {
+          "t2_c": 32.13,
+          "rh_pct": 21.2,
+          "psfc_hpa": 809.6,
+          "viento_kmh": 30.0,
+          "direccion_grados": 107,
+          "lluvia_acum_mm": 0.0
+        },
+        "ECOHUMUS": {
+          "t2_c": 39.54,
+          "rh_pct": 11.6,
+          "psfc_hpa": 934.7,
+          "viento_kmh": 18.9,
+          "direccion_grados": 173,
+          "lluvia_acum_mm": 0.1
+        },
+        "INTA_POCITO": {
+          "t2_c": 37.52,
+          "rh_pct": 11.0,
+          "psfc_hpa": 895.8,
+          "viento_kmh": 13.6,
+          "direccion_grados": 237,
+          "lluvia_acum_mm": 0.1
+        },
+        "INTA_SANMARTIN": {
+          "t2_c": 34.09,
+          "rh_pct": 17.6,
+          "psfc_hpa": 880.1,
+          "viento_kmh": 18.9,
+          "direccion_grados": 185,
+          "lluvia_acum_mm": 0.2
+        },
+        "LOS_PIONEROS": {
+          "t2_c": 35.57,
+          "rh_pct": 23.2,
+          "psfc_hpa": 927.8,
+          "viento_kmh": 3.7,
+          "direccion_grados": 328,
+          "lluvia_acum_mm": 0.0
+        },
+        "PUNTA_NEGRA": {
+          "t2_c": 35.82,
+          "rh_pct": 10.8,
+          "psfc_hpa": 862.6,
+          "viento_kmh": 8.5,
+          "direccion_grados": 238,
+          "lluvia_acum_mm": 0.3
+        },
+        "ULLUM_EMBALSE": {
+          "t2_c": 38.1,
+          "rh_pct": 13.3,
+          "psfc_hpa": 903.8,
+          "viento_kmh": 10.7,
+          "direccion_grados": 129,
+          "lluvia_acum_mm": 0.6
+        },
+        "VALLE_FERTIL": {
+          "t2_c": 34.78,
+          "rh_pct": 30.1,
+          "psfc_hpa": 904.2,
+          "viento_kmh": 13.4,
+          "direccion_grados": 51,
+          "lluvia_acum_mm": 3.7
+        }
+      }
+    },
+    {
+      "hora_local": "16:00",
+      "fecha_hora_local": "2026-12-17T16:00:00-03:00",
+      "fecha_hora_utc": "2026-12-17T19:00:00Z",
+      "lead_h": 19,
+      "fase": "pronostico_libre",
+      "dominio": {
+        "t2_c": {
+          "media": 26.39,
+          "min": -5.08,
+          "max": 42.74
+        },
+        "rh_pct": {
+          "media": 48.8,
+          "min": 7.7,
+          "max": 99.4
+        },
+        "psfc_hpa": {
+          "media": 921.3,
+          "min": 525.3,
+          "max": 1015.1
+        },
+        "viento_10m_kmh": {
+          "media": 22.7,
+          "max": 64.8
+        },
+        "lluvia_acum_mm": {
+          "media": 0.36,
+          "max": 14.7
+        }
+      },
+      "estaciones": {
+        "CARACOLES": {
+          "t2_c": 30.05,
+          "rh_pct": 25.8,
+          "psfc_hpa": 806.7,
+          "viento_kmh": 5.3,
+          "direccion_grados": 294,
+          "lluvia_acum_mm": 0.0
+        },
+        "CUESTA_Viento": {
+          "t2_c": 31.81,
+          "rh_pct": 20.8,
+          "psfc_hpa": 809.3,
+          "viento_kmh": 35.5,
+          "direccion_grados": 104,
+          "lluvia_acum_mm": 0.0
+        },
+        "ECOHUMUS": {
+          "t2_c": 42.71,
+          "rh_pct": 10.3,
+          "psfc_hpa": 933.9,
+          "viento_kmh": 21.0,
+          "direccion_grados": 166,
+          "lluvia_acum_mm": 0.1
+        },
+        "INTA_POCITO": {
+          "t2_c": 38.97,
+          "rh_pct": 11.9,
+          "psfc_hpa": 895.1,
+          "viento_kmh": 11.9,
+          "direccion_grados": 133,
+          "lluvia_acum_mm": 0.1
+        },
+        "INTA_SANMARTIN": {
+          "t2_c": 36.79,
+          "rh_pct": 15.7,
+          "psfc_hpa": 879.6,
+          "viento_kmh": 20.6,
+          "direccion_grados": 192,
+          "lluvia_acum_mm": 0.2
+        },
+        "LOS_PIONEROS": {
+          "t2_c": 37.36,
+          "rh_pct": 21.8,
+          "psfc_hpa": 927.2,
+          "viento_kmh": 1.3,
+          "direccion_grados": 268,
+          "lluvia_acum_mm": 0.0
+        },
+        "PUNTA_NEGRA": {
+          "t2_c": 37.32,
+          "rh_pct": 16.7,
+          "psfc_hpa": 861.8,
+          "viento_kmh": 15.3,
+          "direccion_grados": 95,
+          "lluvia_acum_mm": 0.3
+        },
+        "ULLUM_EMBALSE": {
+          "t2_c": 39.99,
+          "rh_pct": 16.8,
+          "psfc_hpa": 903.0,
+          "viento_kmh": 20.9,
+          "direccion_grados": 108,
+          "lluvia_acum_mm": 0.6
+        },
+        "VALLE_FERTIL": {
+          "t2_c": 35.7,
+          "rh_pct": 32.4,
+          "psfc_hpa": 903.3,
+          "viento_kmh": 19.2,
+          "direccion_grados": 54,
+          "lluvia_acum_mm": 3.7
+        }
+      }
+    },
+    {
+      "hora_local": "17:00",
+      "fecha_hora_local": "2026-12-17T17:00:00-03:00",
+      "fecha_hora_utc": "2026-12-17T20:00:00Z",
+      "lead_h": 20,
+      "fase": "pronostico_libre",
+      "dominio": {
+        "t2_c": {
+          "media": 26.1,
+          "min": -5.35,
+          "max": 42.36
+        },
+        "rh_pct": {
+          "media": 50.1,
+          "min": 9.4,
+          "max": 99.3
+        },
+        "psfc_hpa": {
+          "media": 921.1,
+          "min": 525.2,
+          "max": 1014.9
+        },
+        "viento_10m_kmh": {
+          "media": 22.6,
+          "max": 65.4
+        },
+        "lluvia_acum_mm": {
+          "media": 0.44,
+          "max": 15.2
+        }
+      },
+      "estaciones": {
+        "CARACOLES": {
+          "t2_c": 28.97,
+          "rh_pct": 29.5,
+          "psfc_hpa": 806.9,
+          "viento_kmh": 7.5,
+          "direccion_grados": 264,
+          "lluvia_acum_mm": 0.0
+        },
+        "CUESTA_Viento": {
+          "t2_c": 31.1,
+          "rh_pct": 20.8,
+          "psfc_hpa": 809.3,
+          "viento_kmh": 34.7,
+          "direccion_grados": 99,
+          "lluvia_acum_mm": 0.0
+        },
+        "ECOHUMUS": {
+          "t2_c": 42.0,
+          "rh_pct": 11.6,
+          "psfc_hpa": 933.8,
+          "viento_kmh": 26.8,
+          "direccion_grados": 150,
+          "lluvia_acum_mm": 0.1
+        },
+        "INTA_POCITO": {
+          "t2_c": 38.55,
+          "rh_pct": 17.1,
+          "psfc_hpa": 894.9,
+          "viento_kmh": 23.3,
+          "direccion_grados": 126,
+          "lluvia_acum_mm": 0.1
+        },
+        "INTA_SANMARTIN": {
+          "t2_c": 36.23,
+          "rh_pct": 15.0,
+          "psfc_hpa": 879.3,
+          "viento_kmh": 26.7,
+          "direccion_grados": 181,
+          "lluvia_acum_mm": 0.2
+        },
+        "LOS_PIONEROS": {
+          "t2_c": 36.53,
+          "rh_pct": 26.0,
+          "psfc_hpa": 926.6,
+          "viento_kmh": 2.9,
+          "direccion_grados": 139,
+          "lluvia_acum_mm": 0.0
+        },
+        "PUNTA_NEGRA": {
+          "t2_c": 36.43,
+          "rh_pct": 19.1,
+          "psfc_hpa": 861.9,
+          "viento_kmh": 18.0,
+          "direccion_grados": 88,
+          "lluvia_acum_mm": 0.3
+        },
+        "ULLUM_EMBALSE": {
+          "t2_c": 39.38,
+          "rh_pct": 16.7,
+          "psfc_hpa": 902.8,
+          "viento_kmh": 25.1,
+          "direccion_grados": 111,
+          "lluvia_acum_mm": 0.6
+        },
+        "VALLE_FERTIL": {
+          "t2_c": 35.85,
+          "rh_pct": 30.7,
+          "psfc_hpa": 902.6,
+          "viento_kmh": 21.1,
+          "direccion_grados": 53,
+          "lluvia_acum_mm": 3.7
+        }
+      }
+    },
+    {
+      "hora_local": "18:00",
+      "fecha_hora_local": "2026-12-17T18:00:00-03:00",
+      "fecha_hora_utc": "2026-12-17T21:00:00Z",
+      "lead_h": 21,
+      "fase": "pronostico_libre",
+      "dominio": {
+        "t2_c": {
+          "media": 25.49,
+          "min": -5.29,
+          "max": 41.13
+        },
+        "rh_pct": {
+          "media": 51.4,
+          "min": 10.8,
+          "max": 99.3
+        },
+        "psfc_hpa": {
+          "media": 921.0,
+          "min": 525.2,
+          "max": 1014.8
+        },
+        "viento_10m_kmh": {
+          "media": 22.6,
+          "max": 67.5
+        },
+        "lluvia_acum_mm": {
+          "media": 0.49,
+          "max": 15.3
+        }
+      },
+      "estaciones": {
+        "CARACOLES": {
+          "t2_c": 27.3,
+          "rh_pct": 27.9,
+          "psfc_hpa": 807.1,
+          "viento_kmh": 26.7,
+          "direccion_grados": 245,
+          "lluvia_acum_mm": 0.0
+        },
+        "CUESTA_Viento": {
+          "t2_c": 30.28,
+          "rh_pct": 20.2,
+          "psfc_hpa": 809.7,
+          "viento_kmh": 28.7,
+          "direccion_grados": 91,
+          "lluvia_acum_mm": 0.0
+        },
+        "ECOHUMUS": {
+          "t2_c": 40.21,
+          "rh_pct": 12.4,
+          "psfc_hpa": 934.2,
+          "viento_kmh": 23.1,
+          "direccion_grados": 139,
+          "lluvia_acum_mm": 0.1
+        },
+        "INTA_POCITO": {
+          "t2_c": 36.79,
+          "rh_pct": 16.4,
+          "psfc_hpa": 895.6,
+          "viento_kmh": 12.7,
+          "direccion_grados": 211,
+          "lluvia_acum_mm": 0.1
+        },
+        "INTA_SANMARTIN": {
+          "t2_c": 34.41,
+          "rh_pct": 14.9,
+          "psfc_hpa": 879.8,
+          "viento_kmh": 28.3,
+          "direccion_grados": 164,
+          "lluvia_acum_mm": 0.2
+        },
+        "LOS_PIONEROS": {
+          "t2_c": 35.46,
+          "rh_pct": 26.9,
+          "psfc_hpa": 926.8,
+          "viento_kmh": 10.4,
+          "direccion_grados": 152,
+          "lluvia_acum_mm": 0.0
+        },
+        "PUNTA_NEGRA": {
+          "t2_c": 34.41,
+          "rh_pct": 19.0,
+          "psfc_hpa": 862.5,
+          "viento_kmh": 4.3,
+          "direccion_grados": 128,
+          "lluvia_acum_mm": 0.4
+        },
+        "ULLUM_EMBALSE": {
+          "t2_c": 37.74,
+          "rh_pct": 17.4,
+          "psfc_hpa": 903.6,
+          "viento_kmh": 20.3,
+          "direccion_grados": 120,
+          "lluvia_acum_mm": 0.6
+        },
+        "VALLE_FERTIL": {
+          "t2_c": 34.6,
+          "rh_pct": 31.6,
+          "psfc_hpa": 902.7,
+          "viento_kmh": 20.8,
+          "direccion_grados": 58,
+          "lluvia_acum_mm": 3.7
+        }
+      }
+    },
+    {
+      "hora_local": "19:00",
+      "fecha_hora_local": "2026-12-17T19:00:00-03:00",
+      "fecha_hora_utc": "2026-12-17T22:00:00Z",
+      "lead_h": 22,
+      "fase": "pronostico_libre",
+      "dominio": {
+        "t2_c": {
+          "media": 24.46,
+          "min": -5.56,
+          "max": 39.71
+        },
+        "rh_pct": {
+          "media": 53.3,
+          "min": 11.0,
+          "max": 99.5
+        },
+        "psfc_hpa": {
+          "media": 921.4,
+          "min": 525.3,
+          "max": 1014.8
+        },
+        "viento_10m_kmh": {
+          "media": 22.3,
+          "max": 69.0
+        },
+        "lluvia_acum_mm": {
+          "media": 0.52,
+          "max": 15.7
+        }
+      },
+      "estaciones": {
+        "CARACOLES": {
+          "t2_c": 25.29,
+          "rh_pct": 27.2,
+          "psfc_hpa": 807.6,
+          "viento_kmh": 40.7,
+          "direccion_grados": 237,
+          "lluvia_acum_mm": 0.0
+        },
+        "CUESTA_Viento": {
+          "t2_c": 29.63,
+          "rh_pct": 17.2,
+          "psfc_hpa": 810.3,
+          "viento_kmh": 16.5,
+          "direccion_grados": 76,
+          "lluvia_acum_mm": 0.0
+        },
+        "ECOHUMUS": {
+          "t2_c": 38.75,
+          "rh_pct": 13.7,
+          "psfc_hpa": 934.8,
+          "viento_kmh": 17.4,
+          "direccion_grados": 205,
+          "lluvia_acum_mm": 0.1
+        },
+        "INTA_POCITO": {
+          "t2_c": 33.59,
+          "rh_pct": 15.5,
+          "psfc_hpa": 896.2,
+          "viento_kmh": 47.0,
+          "direccion_grados": 244,
+          "lluvia_acum_mm": 0.1
+        },
+        "INTA_SANMARTIN": {
+          "t2_c": 32.84,
+          "rh_pct": 15.4,
+          "psfc_hpa": 880.3,
+          "viento_kmh": 18.9,
+          "direccion_grados": 134,
+          "lluvia_acum_mm": 0.2
+        },
+        "LOS_PIONEROS": {
+          "t2_c": 34.72,
+          "rh_pct": 25.2,
+          "psfc_hpa": 927.4,
+          "viento_kmh": 12.6,
+          "direccion_grados": 132,
+          "lluvia_acum_mm": 0.0
+        },
+        "PUNTA_NEGRA": {
+          "t2_c": 31.8,
+          "rh_pct": 16.7,
+          "psfc_hpa": 863.1,
+          "viento_kmh": 34.9,
+          "direccion_grados": 239,
+          "lluvia_acum_mm": 0.4
+        },
+        "ULLUM_EMBALSE": {
+          "t2_c": 35.67,
+          "rh_pct": 16.0,
+          "psfc_hpa": 904.4,
+          "viento_kmh": 25.4,
+          "direccion_grados": 233,
+          "lluvia_acum_mm": 0.6
+        },
+        "VALLE_FERTIL": {
+          "t2_c": 33.21,
+          "rh_pct": 30.0,
+          "psfc_hpa": 903.6,
+          "viento_kmh": 18.8,
+          "direccion_grados": 69,
+          "lluvia_acum_mm": 3.7
+        }
+      }
+    },
+    {
+      "hora_local": "20:00",
+      "fecha_hora_local": "2026-12-17T20:00:00-03:00",
+      "fecha_hora_utc": "2026-12-17T23:00:00Z",
+      "lead_h": 23,
+      "fase": "pronostico_libre",
+      "dominio": {
+        "t2_c": {
+          "media": 23.09,
+          "min": -6.61,
+          "max": 37.85
+        },
+        "rh_pct": {
+          "media": 56.3,
+          "min": 12.0,
+          "max": 98.4
+        },
+        "psfc_hpa": {
+          "media": 921.8,
+          "min": 525.4,
+          "max": 1014.9
+        },
+        "viento_10m_kmh": {
+          "media": 21.1,
+          "max": 71.7
+        },
+        "lluvia_acum_mm": {
+          "media": 0.53,
+          "max": 15.9
+        }
+      },
+      "estaciones": {
+        "CARACOLES": {
+          "t2_c": 23.31,
+          "rh_pct": 27.2,
+          "psfc_hpa": 808.0,
+          "viento_kmh": 43.1,
+          "direccion_grados": 230,
+          "lluvia_acum_mm": 0.0
+        },
+        "CUESTA_Viento": {
+          "t2_c": 28.33,
+          "rh_pct": 14.9,
+          "psfc_hpa": 810.7,
+          "viento_kmh": 12.8,
+          "direccion_grados": 282,
+          "lluvia_acum_mm": 0.0
+        },
+        "ECOHUMUS": {
+          "t2_c": 35.67,
+          "rh_pct": 14.1,
+          "psfc_hpa": 935.3,
+          "viento_kmh": 31.4,
+          "direccion_grados": 220,
+          "lluvia_acum_mm": 0.1
+        },
+        "INTA_POCITO": {
+          "t2_c": 31.74,
+          "rh_pct": 15.3,
+          "psfc_hpa": 896.5,
+          "viento_kmh": 48.7,
+          "direccion_grados": 240,
+          "lluvia_acum_mm": 0.1
+        },
+        "INTA_SANMARTIN": {
+          "t2_c": 31.85,
+          "rh_pct": 16.5,
+          "psfc_hpa": 880.6,
+          "viento_kmh": 16.8,
+          "direccion_grados": 195,
+          "lluvia_acum_mm": 0.2
+        },
+        "LOS_PIONEROS": {
+          "t2_c": 33.27,
+          "rh_pct": 27.3,
+          "psfc_hpa": 927.7,
+          "viento_kmh": 9.8,
+          "direccion_grados": 126,
+          "lluvia_acum_mm": 0.0
+        },
+        "PUNTA_NEGRA": {
+          "t2_c": 29.2,
+          "rh_pct": 17.3,
+          "psfc_hpa": 863.5,
+          "viento_kmh": 43.2,
+          "direccion_grados": 231,
+          "lluvia_acum_mm": 0.4
+        },
+        "ULLUM_EMBALSE": {
+          "t2_c": 32.96,
+          "rh_pct": 15.9,
+          "psfc_hpa": 904.8,
+          "viento_kmh": 39.3,
+          "direccion_grados": 233,
+          "lluvia_acum_mm": 0.6
+        },
+        "VALLE_FERTIL": {
+          "t2_c": 31.56,
+          "rh_pct": 32.8,
+          "psfc_hpa": 904.3,
+          "viento_kmh": 14.2,
+          "direccion_grados": 93,
+          "lluvia_acum_mm": 3.7
+        }
+      }
+    },
+    {
+      "hora_local": "21:00",
+      "fecha_hora_local": "2026-12-17T21:00:00-03:00",
+      "fecha_hora_utc": "2026-12-18T00:00:00Z",
+      "lead_h": 24,
+      "fase": "pronostico_libre",
+      "dominio": {
+        "t2_c": {
+          "media": 21.7,
+          "min": -7.9,
+          "max": 35.91
+        },
+        "rh_pct": {
+          "media": 60.0,
+          "min": 13.5,
+          "max": 98.1
+        },
+        "psfc_hpa": {
+          "media": 922.4,
+          "min": 525.5,
+          "max": 1015.1
+        },
+        "viento_10m_kmh": {
+          "media": 19.7,
+          "max": 70.7
+        },
+        "lluvia_acum_mm": {
+          "media": 0.54,
+          "max": 15.9
+        }
+      },
+      "estaciones": {
+        "CARACOLES": {
+          "t2_c": 21.97,
+          "rh_pct": 25.2,
+          "psfc_hpa": 808.8,
+          "viento_kmh": 41.0,
+          "direccion_grados": 229,
+          "lluvia_acum_mm": 0.0
+        },
+        "CUESTA_Viento": {
+          "t2_c": 25.79,
+          "rh_pct": 16.0,
+          "psfc_hpa": 811.3,
+          "viento_kmh": 21.5,
+          "direccion_grados": 261,
+          "lluvia_acum_mm": 0.0
+        },
+        "ECOHUMUS": {
+          "t2_c": 32.78,
+          "rh_pct": 15.9,
+          "psfc_hpa": 936.3,
+          "viento_kmh": 24.0,
+          "direccion_grados": 212,
+          "lluvia_acum_mm": 0.1
+        },
+        "INTA_POCITO": {
+          "t2_c": 30.23,
+          "rh_pct": 16.6,
+          "psfc_hpa": 897.1,
+          "viento_kmh": 46.0,
+          "direccion_grados": 241,
+          "lluvia_acum_mm": 0.1
+        },
+        "INTA_SANMARTIN": {
+          "t2_c": 28.8,
+          "rh_pct": 19.7,
+          "psfc_hpa": 881.4,
+          "viento_kmh": 23.6,
+          "direccion_grados": 199,
+          "lluvia_acum_mm": 0.2
+        },
+        "LOS_PIONEROS": {
+          "t2_c": 30.26,
+          "rh_pct": 35.4,
+          "psfc_hpa": 928.8,
+          "viento_kmh": 21.4,
+          "direccion_grados": 145,
+          "lluvia_acum_mm": 0.0
+        },
+        "PUNTA_NEGRA": {
+          "t2_c": 27.6,
+          "rh_pct": 18.5,
+          "psfc_hpa": 864.2,
+          "viento_kmh": 41.0,
+          "direccion_grados": 234,
+          "lluvia_acum_mm": 0.4
+        },
+        "ULLUM_EMBALSE": {
+          "t2_c": 31.37,
+          "rh_pct": 15.6,
+          "psfc_hpa": 905.6,
+          "viento_kmh": 33.1,
+          "direccion_grados": 238,
+          "lluvia_acum_mm": 0.6
+        },
+        "VALLE_FERTIL": {
+          "t2_c": 29.7,
+          "rh_pct": 36.5,
+          "psfc_hpa": 904.6,
+          "viento_kmh": 12.0,
+          "direccion_grados": 73,
+          "lluvia_acum_mm": 3.7
+        }
+      }
+    },
+    {
+      "hora_local": "22:00",
+      "fecha_hora_local": "2026-12-17T22:00:00-03:00",
+      "fecha_hora_utc": "2026-12-18T01:00:00Z",
+      "lead_h": 25,
+      "fase": "pronostico_libre",
+      "dominio": {
+        "t2_c": {
+          "media": 20.93,
+          "min": -8.19,
+          "max": 34.58
+        },
+        "rh_pct": {
+          "media": 62.4,
+          "min": 14.2,
+          "max": 98.6
+        },
+        "psfc_hpa": {
+          "media": 922.8,
+          "min": 525.5,
+          "max": 1015.2
+        },
+        "viento_10m_kmh": {
+          "media": 18.9,
+          "max": 70.3
+        },
+        "lluvia_acum_mm": {
+          "media": 0.55,
+          "max": 15.9
+        }
+      },
+      "estaciones": {
+        "CARACOLES": {
+          "t2_c": 21.31,
+          "rh_pct": 24.7,
+          "psfc_hpa": 809.3,
+          "viento_kmh": 33.5,
+          "direccion_grados": 224,
+          "lluvia_acum_mm": 0.0
+        },
+        "CUESTA_Viento": {
+          "t2_c": 24.39,
+          "rh_pct": 17.4,
+          "psfc_hpa": 811.8,
+          "viento_kmh": 16.1,
+          "direccion_grados": 247,
+          "lluvia_acum_mm": 0.0
+        },
+        "ECOHUMUS": {
+          "t2_c": 30.82,
+          "rh_pct": 17.7,
+          "psfc_hpa": 937.2,
+          "viento_kmh": 13.0,
+          "direccion_grados": 182,
+          "lluvia_acum_mm": 0.1
+        },
+        "INTA_POCITO": {
+          "t2_c": 29.87,
+          "rh_pct": 16.3,
+          "psfc_hpa": 897.7,
+          "viento_kmh": 37.2,
+          "direccion_grados": 239,
+          "lluvia_acum_mm": 0.1
+        },
+        "INTA_SANMARTIN": {
+          "t2_c": 27.41,
+          "rh_pct": 21.7,
+          "psfc_hpa": 882.2,
+          "viento_kmh": 15.8,
+          "direccion_grados": 176,
+          "lluvia_acum_mm": 0.2
+        },
+        "LOS_PIONEROS": {
+          "t2_c": 27.61,
+          "rh_pct": 45.9,
+          "psfc_hpa": 929.8,
+          "viento_kmh": 27.7,
+          "direccion_grados": 145,
+          "lluvia_acum_mm": 0.0
+        },
+        "PUNTA_NEGRA": {
+          "t2_c": 27.0,
+          "rh_pct": 18.5,
+          "psfc_hpa": 864.7,
+          "viento_kmh": 32.0,
+          "direccion_grados": 237,
+          "lluvia_acum_mm": 0.4
+        },
+        "ULLUM_EMBALSE": {
+          "t2_c": 30.39,
+          "rh_pct": 16.1,
+          "psfc_hpa": 906.1,
+          "viento_kmh": 21.2,
+          "direccion_grados": 244,
+          "lluvia_acum_mm": 0.6
+        },
+        "VALLE_FERTIL": {
+          "t2_c": 28.49,
+          "rh_pct": 40.2,
+          "psfc_hpa": 905.2,
+          "viento_kmh": 12.4,
+          "direccion_grados": 55,
+          "lluvia_acum_mm": 3.7
+        }
+      }
+    },
+    {
+      "hora_local": "23:00",
+      "fecha_hora_local": "2026-12-17T23:00:00-03:00",
+      "fecha_hora_utc": "2026-12-18T02:00:00Z",
+      "lead_h": 26,
+      "fase": "pronostico_libre",
+      "dominio": {
+        "t2_c": {
+          "media": 20.31,
+          "min": -8.27,
+          "max": 33.2
+        },
+        "rh_pct": {
+          "media": 64.4,
+          "min": 13.1,
+          "max": 100.0
+        },
+        "psfc_hpa": {
+          "media": 923.3,
+          "min": 525.6,
+          "max": 1015.4
+        },
+        "viento_10m_kmh": {
+          "media": 18.0,
+          "max": 65.8
+        },
+        "lluvia_acum_mm": {
+          "media": 0.56,
+          "max": 15.9
+        }
+      },
+      "estaciones": {
+        "CARACOLES": {
+          "t2_c": 21.35,
+          "rh_pct": 23.3,
+          "psfc_hpa": 809.4,
+          "viento_kmh": 28.7,
+          "direccion_grados": 227,
+          "lluvia_acum_mm": 0.0
+        },
+        "CUESTA_Viento": {
+          "t2_c": 24.37,
+          "rh_pct": 16.4,
+          "psfc_hpa": 812.0,
+          "viento_kmh": 4.5,
+          "direccion_grados": 219,
+          "lluvia_acum_mm": 0.0
+        },
+        "ECOHUMUS": {
+          "t2_c": 29.19,
+          "rh_pct": 31.4,
+          "psfc_hpa": 938.3,
+          "viento_kmh": 20.6,
+          "direccion_grados": 146,
+          "lluvia_acum_mm": 0.1
+        },
+        "INTA_POCITO": {
+          "t2_c": 28.65,
+          "rh_pct": 20.3,
+          "psfc_hpa": 899.0,
+          "viento_kmh": 3.6,
+          "direccion_grados": 127,
+          "lluvia_acum_mm": 0.1
+        },
+        "INTA_SANMARTIN": {
+          "t2_c": 25.69,
+          "rh_pct": 33.6,
+          "psfc_hpa": 882.6,
+          "viento_kmh": 19.1,
+          "direccion_grados": 149,
+          "lluvia_acum_mm": 0.2
+        },
+        "LOS_PIONEROS": {
+          "t2_c": 26.77,
+          "rh_pct": 51.5,
+          "psfc_hpa": 930.8,
+          "viento_kmh": 24.3,
+          "direccion_grados": 143,
+          "lluvia_acum_mm": 0.0
+        },
+        "PUNTA_NEGRA": {
+          "t2_c": 26.48,
+          "rh_pct": 18.0,
+          "psfc_hpa": 865.0,
+          "viento_kmh": 20.0,
+          "direccion_grados": 234,
+          "lluvia_acum_mm": 0.4
+        },
+        "ULLUM_EMBALSE": {
+          "t2_c": 29.98,
+          "rh_pct": 16.4,
+          "psfc_hpa": 907.2,
+          "viento_kmh": 4.3,
+          "direccion_grados": 40,
+          "lluvia_acum_mm": 0.6
+        },
+        "VALLE_FERTIL": {
+          "t2_c": 28.28,
+          "rh_pct": 41.4,
+          "psfc_hpa": 905.9,
+          "viento_kmh": 3.5,
+          "direccion_grados": 21,
+          "lluvia_acum_mm": 3.7
+        }
+      }
+    }
+  ]
+}

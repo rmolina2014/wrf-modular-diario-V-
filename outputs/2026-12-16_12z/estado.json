@@ -1,0 +1,36 @@
+{
+  "fecha": "2026-12-16",
+  "ciclo": "12",
+  "run_hours": 39,
+  "t0": "2026-12-17 00:00",
+  "asim_hours": 12,
+  "horizon_h": 27,
+  "dia_objetivo_local": "2026-12-17",
+  "estado": "EJECUTADO",
+  "detalle": "asimilación 12 h hasta t0 + pronóstico libre 27 h (obs_nudge_opt=1)",
+  "obs_nudge_opt": 1,
+  "fuente_gfs": "aws",
+  "obs_dia": 2875,
+  "obs_ventana": 964,
+  "obs_estaciones": 8,
+  "obs_ventana_asim": 566,
+  "obs_estaciones_asim": 4,
+  "holdout": true,
+  "estaciones_asimiladas": [
+    "CUESTA_Viento",
+    "ECOHUMUS",
+    "PUNTA_NEGRA",
+    "VALLE_FERTIL"
+  ],
+  "estaciones_excluidas": {
+    "INTA_POCITO": 0,
+    "LOS_PIONEROS": 23
+  },
+  "min_registros_estacion": 72,
+  "nudging_estado": "OK",
+  "nudging_ultimo_xtime_min": 720.0,
+  "nudging_fdda_end_min": 720.0,
+  "n_wrfout": 40,
+  "ts_inicio": "2026-12-17T14:14:34",
+  "ts_fin": "2026-12-17T14:36:02"
+}

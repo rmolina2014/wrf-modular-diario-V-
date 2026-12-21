@@ -50,7 +50,7 @@ El ciclo 18Z no cubre la madrugada del día objetivo: sus primeras 3 h locales (
 ## Modelo WRF y configuración inicial
 
 - **Versión:** WRF-ARW **V4.5** (el log de cada corrida, `outputs/<caso>/logs/wrf_nudged.log`, imprime `WRF V4.5 MODEL`). Compilación local en `/home/pgich/Build_WRF`; WPS y ejecutables se indican en `.env` (`WPS_DIR`, `WRF_EJECUTABLES`, `WRF_ENV_BASH`). Por defecto se usa 1 proceso (`WRF_NP=1`).
-- **Dominio:** un dominio sobre San Juan, proyección Mercator centrada en 31.5° S / 68.5° O, malla **80 × 60** puntos, **15 km** de resolución (`dx=dy=15000`), **35 niveles verticales** y tope en **50 hPa** (`p_top_requested=5000` Pa); 34 niveles metgrid y 4 niveles de suelo.
+- **Dominio:** un dominio sobre San Juan, proyección Lambert Conforme centrada en 31.5375° S / 68.5364° O, malla **130 × 140** puntos, **4 km** de resolución (`dx=dy=4000`), **35 niveles verticales** y tope en **50 hPa** (`p_top_requested=5000` Pa); 34 niveles metgrid y 4 niveles de suelo.
 - **Integración y salida:** paso base de 90 s con paso adaptativo (CFL objetivo 0.8, máximo 120 s, mínimo 5 s), dinámica no hidrostática, difusión de 6.º orden y bordes especificados (ancho 5). La salida histórica es horaria (`history_interval=60`, un frame por archivo).
 - **Física:** suite `CONUS` (`physics_suite='CONUS'`; los `*_physics=-1` se resuelven desde la suite), `num_land_cat=21`, sin esquema urbano (`sf_urban_physics=0`).
 - **Asimilación:** `obs_nudge_opt=1` para viento, temperatura y humedad; coeficientes `obs_coef_wind/temp/mois=0.0002`, `obs_rinxy=50`, `obs_twindo=1.0` h y entrada `OBS_DOMAIN101` cada 30 min. `fdda_end = asim_hours × 60` min: apagado escalonado en `t0`, sin rampa (`obs_idynin`/`obs_dtramp`).
@@ -112,7 +112,7 @@ wrf-modular-diario/
 1. Copiar `.env.template` a `.env` y completar:
    - `ECOWITT_APP_KEY` / `ECOWITT_API_KEY` (y las de ECOHUMUS si corresponde).
    - Rutas WRF locales (`LOCAL_WRF_DIR`, `WRF_ENV_BASH`, `WRF_BASE`, `WPS_DIR`, `WRF_EJECUTABLES`, `GEOG_DATA_PATH`, `MPIRUN`, `WRF_NP`, `VALIDATION_PYTHON`).
-   - Opcional: `CICLO_GFS`, `ASIM_HOURS`, `HUSO_LOCAL_H` (ver Protocolo temporal), `GFS_RES` (`0p50` por defecto, `0p25` para sensibilidad), `KEEP_GFS`, `OBS_MIN_COBERTURA_ESTACION` y `OBS_CADENCIA_MIN`.
+   - Opcional: `CICLO_GFS`, `ASIM_HOURS`, `HUSO_LOCAL_H` (ver Protocolo temporal), `GFS_RES` (`0p25` por defecto, 0.25°; `0p50` como opción liviana), `KEEP_GFS`, `OBS_MIN_COBERTURA_ESTACION` y `OBS_CADENCIA_MIN`.
 
 El `.env` **no se sube al repositorio**. El host debe operar en **UTC** (`TZ=UTC`, fijado por `run_diario.sh` y `run_ciclo.sh` si no hay otro valor): WRF y las observaciones trabajan en UTC.
 
@@ -151,7 +151,7 @@ La corrida necesita las observaciones hasta **t0 (18Z con los defaults)**, así 
    - Solo se asimilan las estaciones que **aportan datos suficientes** en la ventana `[start, t0]`: al menos el 50 % de los registros esperables (`OBS_MIN_COBERTURA_ESTACION=0.5`, cadencia `OBS_CADENCIA_MIN=5` min; 72 de 144 con 12 h). Las que no llegan (o no traen ningún dato) quedan fuera de `obs_flat.json`, Little_R y `OBS_DOMAIN101`, y se listan en el log, en `estado.json` (`estaciones_excluidas`) y en `informe.md`.
    - Entre las que sí aportan datos se asimilan **todas**. Con `--holdout` se excluyen las de `rol=evaluacion` (verificación independiente); los timers de tesis lo usan.
    - Si la cobertura en la ventana no alcanza los umbrales (`OBS_MIN_REGISTROS=60`, `OBS_MIN_ESTACIONES=3`), se bloquea con estado `SIN_OBS` salvo `--continue-sin-obs`. Sin ningún registro en la ventana se bloquea siempre.
-2. **GFS:** verifica los horarios `f000..f<run_hours>` cada 3 h del ciclo y los descarga (`GFS_RES=0p50` por defecto, ~2–3 GB por ciclo). Tras generar `met_em` el GFS se purga salvo `KEEP_GFS=1`.
+2. **GFS:** verifica los horarios `f000..f<run_hours>` cada 3 h del ciclo y los descarga (`GFS_RES=0p25` por defecto, GFS 0.25°; ~2–3 GB por ciclo). Tras generar `met_em` el GFS se purga salvo `KEEP_GFS=1`.
 3. **WPS:** `run_wps_diario.sh` (geogrid solo si falta `geo_em`) → `met_em` → copia al run dir WRF.
 4. **Namelist diario:** `start=<fecha> <ciclo>Z`, `run_hours`, `obs_nudge_opt=1`, `fdda_end=asim_hours*60`.
 5. **Preflight** (bloqueante, sección 2.2) → **real.exe** → **wrf.exe nudged** (reintentos 5). El chequeo **2.2.7** bloquea la corrida si hay observaciones fuera de `[start, t0]` o si `fdda_end` no coincide con la ventana de asimilación.

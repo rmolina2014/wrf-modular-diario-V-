@@ -100,8 +100,8 @@ GFS_URLS = {
     "nomads": "https://nomads.ncep.noaa.gov/pub/data/nccf/com/gfs/prod/gfs.{fecha}/{ciclo}/atmos/{file}",
 }
 
-# Resolución GFS: 0p50 para los 4 ciclos diarios (0p25 queda como opción de sensibilidad).
-GFS_RES = os.environ.get("GFS_RES", "0p50")
+# Resolución GFS: 0p25 (0.25°) para forzar el dominio 4 km; 0p50 queda como opción liviana.
+GFS_RES = os.environ.get("GFS_RES", "0p25")
 # Con 4 ciclos/día el GFS ocupa ~2-3 GB por ciclo: se borra tras generar met_em salvo KEEP_GFS=1.
 KEEP_GFS = os.environ.get("KEEP_GFS", "0") == "1"
 

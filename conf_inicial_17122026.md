@@ -53,15 +53,15 @@ Archivo base: `namelist.input`. En cada corrida `scripts/pipeline_diario.py` (`p
  max_time_step                       = 120,
  min_time_step                       = 5,
  max_dom                             = 1,
- e_we                                = 80,
- e_sn                                = 60,
+ e_we                                = 130,
+ e_sn                                = 140,
  e_vert                              = 35,
  dzstretch_s                         = 1.5
  p_top_requested                     = 5000,
  num_metgrid_levels                  = 34,
  num_metgrid_soil_levels             = 4,
- dx                                  = 15000,
- dy                                  = 15000,
+ dx                                  = 4000,
+ dy                                  = 4000,
  grid_id                             = 1,
  parent_id                           = 0,
  i_parent_start                      = 1,
@@ -153,7 +153,7 @@ Archivo base: `namelist.input`. En cada corrida `scripts/pipeline_diario.py` (`p
 ```
 
 ### Claves de la configuración WRF
-- **Dominio**: 1 dominio, 80×60 puntos, 35 niveles, 15 km (`dx=dy=15000`), tope 50 hPa, suelo 4 niveles, 34 niveles metgrid.
+- **Dominio**: 1 dominio, 130×140 puntos, 35 niveles, 4 km (`dx=dy=4000`), tope 50 hPa, suelo 4 niveles, 34 niveles metgrid, centrado en San Juan.
 - **Paso de tiempo**: 90 s, adaptativo (CFL 0.8, máx 120 s, mín 5 s).
 - **Física**: suite `CONUS` (los `*_physics = -1` los resuelve el suite); `num_land_cat=21`.
 - **Asimilación (obs nudging)**: `obs_nudge_opt=1` (viento/T/HR), coeficientes 0.0002, `obs_rinxy=50`, ventana temporal `obs_twindo=1.0` h, `obs_sfcfact=1.0`. `fdda_end` = minutos con nudging activo (se fija a `asim_hours*60` = corte en `t0`, sin rampa `obs_idynin`/`obs_dtramp`).
@@ -184,17 +184,17 @@ Archivo base: `namelist.input`. En cada corrida `scripts/pipeline_diario.py` (`p
  parent_grid_ratio =   1,
  i_parent_start    =   1,
  j_parent_start    =   1,
- e_we              =  80,
- e_sn              =  60,
- geog_data_res     = 'lowres',
- dx = 15000,
- dy = 15000,
- map_proj  = 'mercator',
- ref_lat   = -31.5,
- ref_lon   = -68.5,
- truelat1  = -31.5,
- truelat2  = 0.0,
- stand_lon = -68.5,
+ e_we              =  130,
+ e_sn              =  140,
+ geog_data_res     = 'default',
+ dx = 4000,
+ dy = 4000,
+ map_proj  = 'lambert',
+ ref_lat   = -31.5375,
+ ref_lon   = -68.5364,
+ truelat1  = -31.5375,
+ truelat2  = -31.5375,
+ stand_lon = -68.5364,
  geog_data_path = 'GEOG_DATA_PATH',  ! reemplazado por run_wps_sanjuan.sh segun la PC
  opt_geogrid_tbl_path = './',  ! geogrid busca GEOGRID.TBL en el dir de trabajo
 /
@@ -212,9 +212,9 @@ Archivo base: `namelist.input`. En cada corrida `scripts/pipeline_diario.py` (`p
 ```
 
 ### 2.2 Dominio (geogrid)
-- Proyección Mercator, centro `ref_lat=-31.5`, `ref_lon=-68.5`, `truelat1=-31.5`, `stand_lon=-68.5`.
-- Malla 80 (E-W) × 60 (N-S), 15 km.
-- `geog_data_res=lowres`, `geo_em.d01.nc` estático (se reutiliza; geogrid solo si falta).
+- Proyección Lambert Conforme, centro `ref_lat=-31.5375`, `ref_lon=-68.5364`, `truelat1=truelat2=-31.5375`, `stand_lon=-68.5364` (San Juan).
+- Malla 130 (E-W) × 140 (N-S), 4 km.
+- `geog_data_res=default`, `geo_em.d01.nc` estático (se reutiliza; geogrid solo si falta). **Nota:** al cambiar resolución/proyección hay que regenerar `geo_em.d01.nc`.
 
 ### 2.3 Ejecución WPS (`scripts/run_wps_diario.sh`)
 - Uso: `./scripts/run_wps_diario.sh YYYY-MM-DD HH [HORAS]`.
@@ -239,7 +239,7 @@ Archivo base: `namelist.input`. En cada corrida `scripts/pipeline_diario.py` (`p
 | Horizonte libre | hasta fin del día local siguiente (múltiplo de 3 h) | `--horizon-h` / `--run-hours` / `--dia-objetivo` |
 | Huso día objetivo | `UTC-3` (San Juan) | `HUSO_LOCAL_H` |
 | Paso borde GFS | `3 h` (`interval_seconds=10800`) | fijo |
-| GFS resolución | `0p50` | `GFS_RES` |
+| GFS resolución | `0p25` (0.25°) | `GFS_RES` |
 | GFS fuente | AWS (`noaa-gfs-bdp-pds`), fallback NOMADS | código |
 | GFS retención | se purga tras `met_em` | `KEEP_GFS=0` |
 | Umbral obs ventana | `OBS_MIN_REGISTROS=60`, `OBS_MIN_ESTACIONES=3` | env |
@@ -344,7 +344,7 @@ VALIDATION_PYTHON=/home/pgich/anaconda3/envs/wrf-operativo-p3/bin/python
 # OBS_CADENCIA_MIN=5
 
 # ---- GFS y disco ----
-GFS_RES=0p50
+GFS_RES=0p25
 KEEP_GFS=0
 ```
 
@@ -392,7 +392,7 @@ StandardError=journal
 ## 8. Flujo de ejecución (resumen)
 
 1. **Obs**: descarga histórico EcoWitt de la ventana `[start,t0]` (fusiona días si cruza medianoche UTC) → QC → selección de estaciones con cobertura suficiente → `obs_flat.json` + `littler_*.txt` + `OBS_DOMAIN101`.
-2. **GFS**: verifica/disponibilidad y descarga `gfs.t{ciclo}z.pgrb2.0p50.f000..f{run_hours}` (cada 3 h).
+2. **GFS**: verifica/disponibilidad y descarga `gfs.t{ciclo}z.pgrb2.0p25.f000..f{run_hours}` (cada 3 h, GFS 0.25°).
 3. **WPS**: `geogrid` (si falta) → `ungrib` → `metgrid` → copia `met_em` al run dir; purga GFS.
 4. **Namelist**: genera `namelist_diario.input` (fechas, `run_hours`, `fdda_end=asim_hours*60`, `obs_nudge_opt`).
 5. **Preflight** bloqueante → **real.exe** → **wrf.exe** (reintentos) → copia wrfout.

@@ -24,7 +24,7 @@ start = <fecha> <ciclo>Z     t0 = start + asim_hours     end = start + run_hours
    sean comparables. El día objetivo se ancla a la fecha del ciclo GFS: día local
    siguiente a `fecha`, no al `t0` (necesario para el ciclo 18Z).
 2. **GFS 0.5°** en los 4 ciclos (~2,2–3,2 GB por ciclo, transitorio); se purga tras
-   generar `met_em`. GFS 0.25° queda como opción para sensibilidad.
+   generar `met_em`. GFS 0.25° es la forzante por defecto.
 3. **Hold-out opt-in** (`--holdout`): las 3 estaciones `rol=evaluacion` no se asimilan y
    se usan para verificar. Las corridas diarias de tesis usan hold-out; el modo por
    defecto del repo (todas las estaciones) se conserva.
@@ -40,7 +40,7 @@ start = <fecha> <ciclo>Z     t0 = start + asim_hours     end = start + run_hours
 
 | Componente SMN | Este demostrador |
 |---|---|
-| WRF 4.0, 4 km, 1000×1250, 45 niveles, tope 10 hPa | WRF 4.5, 15 km, 80×60, 35 niveles, tope 50 hPa |
+| WRF 4.0, 4 km, 1000×1250, 45 niveles, tope 10 hPa | WRF 4.5, 4 km, 130×140, 35 niveles, tope 50 hPa (Lambert, centrado SJ) |
 | 4 ciclos/día, 72 h determinístico | 4 ciclos/día, ~39–57 h (día objetivo completo) |
 | 4D-LETKF, 40 miembros, 10 fuentes de obs | Nudging superficial EcoWitt (5-min) |
 | Ensamble multifísico de 20 miembros | 1 miembro; ensamble como trabajo futuro |
@@ -52,8 +52,8 @@ start = <fecha> <ciclo>Z     t0 = start + asim_hours     end = start + run_hours
 ### WP-1 · Cuatro ciclos y GFS 0.5° (completado)
 - `--dia-objetivo` (fecha local) en `calcular_ventana()`; horizonte calculado hasta el fin
   de ese día (múltiplo de 3 h).
-- `GFS_RES` (default `0p50`) en descarga, verificación de tamaño y nombres
-  (`gfs.t<HH>z.pgrb2.0p50.f<FFF>`).
+- `GFS_RES` (default `0p25`) en descarga, verificación de tamaño y nombres
+  (`gfs.t<HH>z.pgrb2.0p25.f<FFF>` por defecto; configurable con `GFS_RES`).
 - `--holdout`: reinsertar el filtro `rol=evaluacion` en `OBS_DOMAIN101` y contar
   asimilables en los umbrales.
 - Wrapper `scripts/run_ciclo.sh <HH>`: calcula la fecha GFS (si `HH` aún no ocurrió hoy,
@@ -107,4 +107,4 @@ start = <fecha> <ciclo>Z     t0 = start + asim_hours     end = start + run_hours
 - EcoWitt sin escudo/altura estándar: documentar QC y sesgo de sitio.
 - El ciclo 18Z tiene t0 a las 06Z del día siguiente (03 local); su pronóstico cubre el
   resto del día objetivo pero no la madrugada. Documentarlo al comparar ciclos.
-- GFS 0.5° es más grueso que el 0.25° del SMN: limita la escala meso-β.
+- GFS 0.25° (~27 km) fuerza un dominio de 4 km (ratio 1:7, dentro de lo aceptable; ideal 1:3-1:5). Para más detalle considerar anidado o GFS de mayor resolución si estuviera disponible.

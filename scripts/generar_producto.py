@@ -197,7 +197,7 @@ def principal():
         obs = _cargar_obs(args.obs_json, args.estaciones_json, vt) if args.obs_json else []
         ds = xr.open_dataset(str(wrfout))
         fig, axes = plt.subplots(2, 2, figsize=(13, 10))
-        fig.suptitle(f"WRF San Juan 15 km - {_etiqueta_tiempo(vt, args.huso_local)}  "
+        fig.suptitle(f"WRF San Juan 4 km - {_etiqueta_tiempo(vt, args.huso_local)}  "
                      f"[{'obs superpuestas' if obs else 'pronóstico'}]",
                      fontsize=13, y=0.98)
         cfs = [

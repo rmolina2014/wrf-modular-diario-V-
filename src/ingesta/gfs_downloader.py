@@ -13,10 +13,10 @@ logger = logging.getLogger("ingesta.gfs")
 class GFSDownloader:
     """Descargador de archivos GRIB2 GFS para inicialización WPS."""
 
-    def __init__(self, output_dir: str = "data/gfs", res: str = "0p50"):
+    def __init__(self, output_dir: str = "data/gfs", res: str = "0p25"):
         self.output_dir = Path(output_dir)
         self.output_dir.mkdir(parents=True, exist_ok=True)
-        # 0p50 (~150 MB/archivo) para los ciclos diarios; 0p25 (~500 MB) para sensibilidad.
+        # 0p25 (~500 MB/archivo) para forzar dominio 4 km; 0p50 (~150 MB) opción liviana.
         self.res = res
 
     def descargar_ciclo(

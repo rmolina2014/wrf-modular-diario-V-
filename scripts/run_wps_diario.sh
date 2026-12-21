@@ -5,7 +5,7 @@
 #   ./scripts/run_wps_diario.sh YYYY-MM-DD HH [HORAS]   (ej: ./scripts/run_wps_diario.sh 2026-10-13 12 36)
 #
 # Requisitos:
-#   - GFS descargado en wps_sanjuan/gfs_data/<FECHA>_<HH>/ (gfs.t<HH>z.pgrb2.0p25.f000..f<HORAS>)
+#   - GFS descargado en wps_sanjuan/gfs_data/<FECHA>_<HH>/ (gfs.t<HH>z.pgrb2.0p25.f000..f<HORAS>, u 0p50 según GFS_RES)
 #   - geogrid no se re-ejecuta si existe geo_em.d01.nc (estático del dominio)
 #
 # Salida:

@@ -1,0 +1,120 @@
+=== START 2026-12-21T14:36:57+00:00 ===
+2026-12-21 14:36:58,168 [INFO] Protocolo temporal: start 2026-12-16 06Z | t0 2026-12-16 18Z (asimilación 12 h) | pronóstico libre 33 h hasta 2026-12-18 03Z | día objetivo local 2026-12-17
+2026-12-21 14:36:58,170 [INFO] Histórico ya descargado: ecowitt_historico_20261216.csv
+2026-12-21 14:36:58,184 [WARNING] Estaciones NO asimiladas por falta de datos (mínimo 72 registros en la ventana): INTA_POCITO (0), INTA_SANMARTIN (24)
+2026-12-21 14:36:58,184 [INFO] Estaciones a asimilar (7): CARACOLES, CUESTA_Viento, ECOHUMUS, LOS_PIONEROS, PUNTA_NEGRA, ULLUM_EMBALSE, VALLE_FERTIL
+2026-12-21 14:36:58,196 [INFO] QC: 1962 registros válidos tras la limpieza.
+2026-12-21 14:36:58,198 [INFO] Ventana de asimilación [2026-12-16 06:00, 2026-12-16 18:00] UTC: 983 registros dentro, 979 descartados.
+2026-12-21 14:36:58,300 [INFO] Archivo Little_R generado en /home/pgich/wrf-modular-diario-V-/outputs/2026-12-16_06z/input/littler_20261216_0600.txt con 947 registros.
+2026-12-21 14:36:58,353 [INFO] OBS_DOMAIN101 generado en /home/pgich/wrf-modular-diario-V-/outputs/2026-12-16_06z/input/OBS_DOMAIN101 con 947 observaciones (orden cronológico).
+2026-12-21 14:36:58,354 [INFO] Little_R: littler_20261216_0600.txt (947 obs). OBS_DOMAIN101: OBS_DOMAIN101 (947 obs asimilables).
+=== START 2026-12-21T14:38:08+00:00 ===
+2026-12-21 14:38:09,088 [WARNING] Bloqueo obsoleto en /home/pgich/wrf-modular-diario-V-/logs/corrida.lock: se elimina y se reintenta.
+2026-12-21 14:38:09,088 [INFO] Protocolo temporal: start 2026-12-16 06Z | t0 2026-12-16 18Z (asimilación 12 h) | pronóstico libre 33 h hasta 2026-12-18 03Z | día objetivo local 2026-12-17
+2026-12-21 14:38:09,096 [INFO] Histórico ya descargado: ecowitt_historico_20261216.csv
+2026-12-21 14:38:09,109 [WARNING] Estaciones NO asimiladas por falta de datos (mínimo 72 registros en la ventana): INTA_POCITO (0), INTA_SANMARTIN (24)
+2026-12-21 14:38:09,109 [INFO] Estaciones a asimilar (7): CARACOLES, CUESTA_Viento, ECOHUMUS, LOS_PIONEROS, PUNTA_NEGRA, ULLUM_EMBALSE, VALLE_FERTIL
+2026-12-21 14:38:09,121 [INFO] QC: 1962 registros válidos tras la limpieza.
+2026-12-21 14:38:09,123 [INFO] Ventana de asimilación [2026-12-16 06:00, 2026-12-16 18:00] UTC: 983 registros dentro, 979 descartados.
+2026-12-21 14:38:09,224 [INFO] Archivo Little_R generado en /home/pgich/wrf-modular-diario-V-/outputs/2026-12-16_06z/input/littler_20261216_0600.txt con 947 registros.
+2026-12-21 14:38:09,276 [INFO] OBS_DOMAIN101 generado en /home/pgich/wrf-modular-diario-V-/outputs/2026-12-16_06z/input/OBS_DOMAIN101 con 947 observaciones (orden cronológico).
+2026-12-21 14:38:09,277 [INFO] Little_R: littler_20261216_0600.txt (947 obs). OBS_DOMAIN101: OBS_DOMAIN101 (947 obs asimilables).
+2026-12-21 14:38:17,847 [INFO] Descargando gfs.t06z.pgrb2.0p25.f000 desde AWS...
+2026-12-21 14:39:36,113 [INFO] Completado: gfs.t06z.pgrb2.0p25.f000 (507.4 MB)
+2026-12-21 14:39:36,113 [INFO] Descargando gfs.t06z.pgrb2.0p25.f003 desde AWS...
+2026-12-21 14:40:36,913 [INFO] Completado: gfs.t06z.pgrb2.0p25.f003 (540.0 MB)
+2026-12-21 14:40:36,913 [INFO] Descargando gfs.t06z.pgrb2.0p25.f006 desde AWS...
+2026-12-21 14:41:39,843 [INFO] Completado: gfs.t06z.pgrb2.0p25.f006 (539.4 MB)
+2026-12-21 14:41:39,843 [INFO] Descargando gfs.t06z.pgrb2.0p25.f009 desde AWS...
+2026-12-21 14:42:46,341 [INFO] Completado: gfs.t06z.pgrb2.0p25.f009 (539.5 MB)
+2026-12-21 14:42:46,342 [INFO] Descargando gfs.t06z.pgrb2.0p25.f012 desde AWS...
+2026-12-21 14:43:54,911 [INFO] Completado: gfs.t06z.pgrb2.0p25.f012 (540.8 MB)
+2026-12-21 14:43:54,911 [INFO] Descargando gfs.t06z.pgrb2.0p25.f015 desde AWS...
+2026-12-21 14:44:56,840 [INFO] Completado: gfs.t06z.pgrb2.0p25.f015 (533.9 MB)
+2026-12-21 14:44:56,840 [INFO] Descargando gfs.t06z.pgrb2.0p25.f018 desde AWS...
+2026-12-21 14:46:06,080 [INFO] Completado: gfs.t06z.pgrb2.0p25.f018 (536.5 MB)
+2026-12-21 14:46:06,080 [INFO] Descargando gfs.t06z.pgrb2.0p25.f021 desde AWS...
+2026-12-21 14:47:18,706 [INFO] Completado: gfs.t06z.pgrb2.0p25.f021 (533.9 MB)
+2026-12-21 14:47:18,706 [INFO] Descargando gfs.t06z.pgrb2.0p25.f024 desde AWS...
+2026-12-21 14:48:55,204 [INFO] Completado: gfs.t06z.pgrb2.0p25.f024 (538.6 MB)
+2026-12-21 14:48:55,204 [INFO] Descargando gfs.t06z.pgrb2.0p25.f027 desde AWS...
+2026-12-21 14:50:04,539 [INFO] Completado: gfs.t06z.pgrb2.0p25.f027 (539.8 MB)
+2026-12-21 14:50:04,539 [INFO] Descargando gfs.t06z.pgrb2.0p25.f030 desde AWS...
+2026-12-21 14:51:07,886 [INFO] Completado: gfs.t06z.pgrb2.0p25.f030 (541.8 MB)
+2026-12-21 14:51:07,886 [INFO] Descargando gfs.t06z.pgrb2.0p25.f033 desde AWS...
+2026-12-21 14:52:10,804 [INFO] Completado: gfs.t06z.pgrb2.0p25.f033 (539.9 MB)
+2026-12-21 14:52:10,804 [INFO] Descargando gfs.t06z.pgrb2.0p25.f036 desde AWS...
+2026-12-21 14:53:28,546 [INFO] Completado: gfs.t06z.pgrb2.0p25.f036 (540.7 MB)
+2026-12-21 14:53:28,546 [INFO] Descargando gfs.t06z.pgrb2.0p25.f039 desde AWS...
+2026-12-21 14:54:36,123 [INFO] Completado: gfs.t06z.pgrb2.0p25.f039 (541.0 MB)
+2026-12-21 14:54:36,123 [INFO] Descargando gfs.t06z.pgrb2.0p25.f042 desde AWS...
+2026-12-21 14:55:57,076 [INFO] Completado: gfs.t06z.pgrb2.0p25.f042 (541.8 MB)
+2026-12-21 14:55:57,076 [INFO] Descargando gfs.t06z.pgrb2.0p25.f045 desde AWS...
+2026-12-21 14:57:04,208 [INFO] Completado: gfs.t06z.pgrb2.0p25.f045 (541.6 MB)
+2026-12-21 15:01:13,947 [INFO] GFS purgado tras WPS: /home/pgich/wrf-modular-diario-V-/wps_sanjuan/gfs_data/2026-12-16_06
+2026-12-21 15:01:13,954 [INFO] Namelist guardado en /home/pgich/wrf-modular-diario-V-/outputs/2026-12-16_06z/input/namelist_diario.input
+2026-12-21 15:01:13,954 [INFO] Namelist diario: namelist_diario.input (start 2026-12-16 06:00:00, run_hours=45, obs_nudge_opt=1, fdda_end=720 min)
+2026-12-21 15:01:13,954 [INFO]   Copiado OBS_DOMAIN101 -> /home/pgich/wrf-modular-diario-V-/run_wrf/OBS_DOMAIN101
+2026-12-21 15:01:13,954 [INFO]   Copiado namelist_diario.input -> /home/pgich/wrf-modular-diario-V-/run_wrf/namelist.input
+2026-12-21 15:01:13,980 [INFO] === PREFLIGHT ===
+2026-12-21 15:01:13,980 [INFO]   Preflight diario (2026-12-21 15:01:13) -> ejecutar_wrf=SI
+2026-12-21 15:01:13,980 [INFO]     [         OK] 2.2.0 Zona horaria del host : TZ del host: UTC (UTC+0) = UTC
+2026-12-21 15:01:13,980 [INFO]     [         OK] 2.2.1 Existencia del JSON de observaciones : 947 registros
+2026-12-21 15:01:13,980 [INFO]     [         OK] 2.2.2 Formato de superficie (FORMAT 105) : 9 pares por línea
+2026-12-21 15:01:13,980 [INFO]     [         OK] 2.2.3 Identificador de plataforma (SYNOP) : 'SYNOP' presente en 947 registros
+2026-12-21 15:01:13,980 [INFO]     [         OK] 2.2.4 Timestamps de las observaciones : 947 timestamps válidos, orden cronológico OK, cadencia 5 min, segundos en [0]
+2026-12-21 15:01:13,980 [INFO]     [         OK] 2.2.5 Cantidad de obs vs max_obs : 947 obs <= max_obs=10000
+2026-12-21 15:01:13,980 [INFO]     [         OK] 2.2.6 Cobertura temporal de las observaciones : tercio1: 336 obs / tercio2: 325 obs / tercio3: 286 obs
+2026-12-21 15:01:13,980 [INFO]     [         OK] 2.2.7 Separación temporal (asimilación / pronóstico libre) : sin obs fuera de [start, t0]; fdda_end=720 min = ventana de asimilación
+2026-12-21 15:01:13,980 [INFO]     Resumen: 8 chequeos, 0 bloqueantes, 0 advertencias.
+2026-12-21 15:01:13,980 [INFO] Preflight guardado en /home/pgich/wrf-modular-diario-V-/outputs/2026-12-16_06z/preflight_diario.json
+2026-12-21 15:01:13,980 [INFO] Paso: Corriendo real.exe...
+2026-12-21 15:01:13,980 [INFO]   Ejecutando: ./real.exe (Log: real.log)
+2026-12-21 15:01:18,668 [INFO]   Turning off use of MAX WIND level data in vertical interpolation
+2026-12-21 15:01:18,668 [INFO]   Turning off use of TROPOPAUSE level data in vertical interpolation
+2026-12-21 15:01:18,668 [INFO]   Using sfcprs3 to compute psfc
+2026-12-21 15:01:18,668 [INFO]   No average surface temperature for use with inland lakes
+2026-12-21 15:01:18,668 [INFO]    Assume Noah LSM input
+2026-12-21 15:01:18,668 [INFO]   Timing for processing          0 s.
+2026-12-21 15:01:18,668 [INFO]    LBC valid between these times 2026-12-18_00:00:00 and 2026-12-18_03:00:00
+2026-12-21 15:01:18,668 [INFO]   Timing for output          0 s.
+2026-12-21 15:01:18,668 [INFO]   Timing for loop #   16 =          0 s.
+2026-12-21 15:01:18,669 [INFO]   real_em: SUCCESS COMPLETE REAL_EM INIT
+2026-12-21 15:01:18,669 [INFO] real.exe finalizado exitosamente.
+2026-12-21 15:01:18,675 [INFO] Paso: Corriendo wrf.exe (Nudged) [intento 1/6]...
+2026-12-21 15:01:18,675 [INFO]   Ejecutando: ./wrf.exe (Log: wrf_nudged.log)
+2026-12-21 16:54:02,921 [INFO]   Timing for main (dt= 30.00): time 2026-12-18_02:56:30 on domain   1:    0.84595 elapsed seconds
+2026-12-21 16:54:02,921 [INFO]   Timing for main (dt= 30.00): time 2026-12-18_02:57:00 on domain   1:    0.84137 elapsed seconds
+2026-12-21 16:54:02,921 [INFO]   Timing for main (dt= 30.00): time 2026-12-18_02:57:30 on domain   1:    0.84938 elapsed seconds
+2026-12-21 16:54:02,921 [INFO]   Timing for main (dt= 30.00): time 2026-12-18_02:58:00 on domain   1:    0.85045 elapsed seconds
+2026-12-21 16:54:02,921 [INFO]   Timing for main (dt= 30.00): time 2026-12-18_02:58:30 on domain   1:    0.85437 elapsed seconds
+2026-12-21 16:54:02,921 [INFO]   Timing for main (dt= 30.00): time 2026-12-18_02:59:00 on domain   1:    0.87603 elapsed seconds
+2026-12-21 16:54:02,921 [INFO]   Timing for main (dt= 30.00): time 2026-12-18_02:59:30 on domain   1:    0.85345 elapsed seconds
+2026-12-21 16:54:02,921 [INFO]   Timing for main (dt= 30.00): time 2026-12-18_03:00:00 on domain   1:    0.84827 elapsed seconds
+2026-12-21 16:54:02,921 [INFO]   Timing for Writing wrfout_d01_2026-12-18_03:00:00 for domain        1:    0.54101 elapsed seconds
+2026-12-21 16:54:02,921 [INFO]   wrf: SUCCESS COMPLETE WRF
+2026-12-21 16:54:02,924 [INFO]   wrf.exe (Nudged) completado en 01:52:44 (intento 1)
+2026-12-21 16:54:02,924 [INFO]   wrf.exe (Nudged) reintentos consumidos: 0
+2026-12-21 16:54:03,464 [INFO] Copiados 46 wrfout a /home/pgich/wrf-modular-diario-V-/outputs/2026-12-16_06z/nudged
+2026-12-21 16:54:03,478 [INFO] NUDGING: OK - Último paso con nudging en XTIME=720.00 min (fdda_end=720 min); 73 obs vigentes en el corte.
+2026-12-21 16:54:03,479 [INFO] Valores: /home/pgich/anaconda3/envs/wrf-operativo-p3/bin/python /home/pgich/wrf-modular-diario-V-/scripts/extraer_valores.py --nudged-dir /home/pgich/wrf-modular-diario-V-/outputs/2026-12-16_06z/nudged --estaciones-json /home/pgich/wrf-modular-diario-V-/config/estaciones.json --output /home/pgich/wrf-modular-diario-V-/outputs/2026-12-16_06z --t0 2026-12-16_18:00:00 --huso-local -3.0
+2026-12-21 16:54:07,288 [INFO]     wrfout_d01_2026-12-18_03:00:00: ok
+2026-12-21 16:54:07,288 [INFO]   CSV estaciones: /home/pgich/wrf-modular-diario-V-/outputs/2026-12-16_06z/valores_pronostico_estaciones.csv (414 filas)
+2026-12-21 16:54:07,288 [INFO]   CSV dominio:    /home/pgich/wrf-modular-diario-V-/outputs/2026-12-16_06z/valores_pronostico_dominio.csv (46 filas)
+2026-12-21 16:54:07,288 [INFO] Producto: /home/pgich/anaconda3/envs/wrf-operativo-p3/bin/python /home/pgich/wrf-modular-diario-V-/scripts/generar_producto.py --nudged-dir /home/pgich/wrf-modular-diario-V-/outputs/2026-12-16_06z/nudged --output /home/pgich/wrf-modular-diario-V-/outputs/2026-12-16_06z/productos --huso-local -3.0 --valid-time 2026-12-17_03:00:00 --valid-time 2026-12-17_06:00:00 --valid-time 2026-12-17_09:00:00 --valid-time 2026-12-17_12:00:00 --valid-time 2026-12-17_15:00:00 --valid-time 2026-12-17_18:00:00 --valid-time 2026-12-17_21:00:00 --valid-time 2026-12-18_00:00:00 --valid-time 2026-12-18_03:00:00
+2026-12-21 16:54:15,360 [INFO]   -> /home/pgich/wrf-modular-diario-V-/outputs/2026-12-16_06z/productos/producto_20261217_030000.png  (obs: 0)
+2026-12-21 16:54:15,360 [INFO]   -> /home/pgich/wrf-modular-diario-V-/outputs/2026-12-16_06z/productos/producto_20261217_060000.png  (obs: 0)
+2026-12-21 16:54:15,360 [INFO]   -> /home/pgich/wrf-modular-diario-V-/outputs/2026-12-16_06z/productos/producto_20261217_090000.png  (obs: 0)
+2026-12-21 16:54:15,360 [INFO]   -> /home/pgich/wrf-modular-diario-V-/outputs/2026-12-16_06z/productos/producto_20261217_120000.png  (obs: 0)
+2026-12-21 16:54:15,360 [INFO]   -> /home/pgich/wrf-modular-diario-V-/outputs/2026-12-16_06z/productos/producto_20261217_150000.png  (obs: 0)
+2026-12-21 16:54:15,360 [INFO]   -> /home/pgich/wrf-modular-diario-V-/outputs/2026-12-16_06z/productos/producto_20261217_180000.png  (obs: 0)
+2026-12-21 16:54:15,360 [INFO]   -> /home/pgich/wrf-modular-diario-V-/outputs/2026-12-16_06z/productos/producto_20261217_210000.png  (obs: 0)
+2026-12-21 16:54:15,360 [INFO]   -> /home/pgich/wrf-modular-diario-V-/outputs/2026-12-16_06z/productos/producto_20261218_000000.png  (obs: 0)
+2026-12-21 16:54:15,360 [INFO]   -> /home/pgich/wrf-modular-diario-V-/outputs/2026-12-16_06z/productos/producto_20261218_030000.png  (obs: 0)
+2026-12-21 16:54:15,360 [INFO]   Listo.
+2026-12-21 16:54:15,360 [INFO] Informe diario escrito: informe.md
+2026-12-21 16:54:15,360 [INFO] Pronóstico diario completo: /home/pgich/wrf-modular-diario-V-/outputs/2026-12-16_06z
+=== END 2026-12-21T16:54:15+00:00 ===
+=== ELAPSED_SECONDS=8167 ===
+=== RC=0 ===
+REPORT_WRITTEN outputs/2026-12-16/informe_ejecucion.md

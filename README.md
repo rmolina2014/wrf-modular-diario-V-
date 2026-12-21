@@ -47,6 +47,17 @@ El ciclo 18Z no cubre la madrugada del día objetivo: sus primeras 3 h locales (
 - `run_hours` debe ser múltiplo de 3 h (las condiciones de borde llegan cada 3 h).
 - Los productos (mapas y CSV) cubren el día objetivo; en el CSV cada fila lleva `lead_h` y `fase` (`asimilacion` / `pronostico_libre`).
 
+## Modelo WRF y configuración inicial
+
+- **Versión:** WRF-ARW **V4.5** (el log de cada corrida, `outputs/<caso>/logs/wrf_nudged.log`, imprime `WRF V4.5 MODEL`). Compilación local en `/home/pgich/Build_WRF`; WPS y ejecutables se indican en `.env` (`WPS_DIR`, `WRF_EJECUTABLES`, `WRF_ENV_BASH`). Por defecto se usa 1 proceso (`WRF_NP=1`).
+- **Dominio:** un dominio sobre San Juan, proyección Mercator centrada en 31.5° S / 68.5° O, malla **80 × 60** puntos, **15 km** de resolución (`dx=dy=15000`), **35 niveles verticales** y tope en **50 hPa** (`p_top_requested=5000` Pa); 34 niveles metgrid y 4 niveles de suelo.
+- **Integración y salida:** paso base de 90 s con paso adaptativo (CFL objetivo 0.8, máximo 120 s, mínimo 5 s), dinámica no hidrostática, difusión de 6.º orden y bordes especificados (ancho 5). La salida histórica es horaria (`history_interval=60`, un frame por archivo).
+- **Física:** suite `CONUS` (`physics_suite='CONUS'`; los `*_physics=-1` se resuelven desde la suite), `num_land_cat=21`, sin esquema urbano (`sf_urban_physics=0`).
+- **Asimilación:** `obs_nudge_opt=1` para viento, temperatura y humedad; coeficientes `obs_coef_wind/temp/mois=0.0002`, `obs_rinxy=50`, `obs_twindo=1.0` h y entrada `OBS_DOMAIN101` cada 30 min. `fdda_end = asim_hours × 60` min: apagado escalonado en `t0`, sin rampa (`obs_idynin`/`obs_dtramp`).
+- **Condiciones de borde:** GFS 0.5° del ciclo, cada 3 h (`interval_seconds=10800`), procesado con WPS (`geogrid` → `ungrib` → `metgrid`). El `geo_em.d01.nc` estático se reutiliza; `geogrid` solo corre si falta.
+
+El archivo base es `namelist.input`: en cada corrida el pipeline reescribe fechas, `run_hours` y `fdda_end`, y guarda la versión efectiva como `<caso>/input/namelist_diario.input`. La configuración completa de la prueba del 17/12/2026 (namelist, plantilla WPS, estaciones, preflight, rutas, systemd y comando ejecutado) está en [`conf_inicial_17122026.md`](conf_inicial_17122026.md).
+
 ## Estructura
 
 ```

@@ -40,7 +40,7 @@ start = <fecha> <ciclo>Z     t0 = start + asim_hours     end = start + run_hours
 
 | Componente SMN | Este demostrador |
 |---|---|
-| WRF 4.0, 4 km, 1000×1250, 45 niveles, tope 10 hPa | WRF 4.5, 15 km, 80×60, 35 niveles, tope 5 hPa |
+| WRF 4.0, 4 km, 1000×1250, 45 niveles, tope 10 hPa | WRF 4.5, 15 km, 80×60, 35 niveles, tope 50 hPa |
 | 4 ciclos/día, 72 h determinístico | 4 ciclos/día, ~39–57 h (día objetivo completo) |
 | 4D-LETKF, 40 miembros, 10 fuentes de obs | Nudging superficial EcoWitt (5-min) |
 | Ensamble multifísico de 20 miembros | 1 miembro; ensamble como trabajo futuro |

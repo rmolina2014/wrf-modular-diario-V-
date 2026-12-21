@@ -1,6 +1,6 @@
 # Plan operativo WRF San Juan — demostrador local estilo SMN
 
-Estado: `08e521c` + WP-1 y WP-2 implementados (tests 34/34 OK, 2026-10-22).
+Estado: WP-1 y WP-2 implementados; 67 tests OK con el entorno `wrf-operativo-p3` (ver README). WP-3 y WP-4 pendientes.
 Objetivo: demostrador reproducible para tesis, con el esqueleto operativo del SMN
 (cadencia, asimilación, verificación, monitoreo) adaptado a una PC de 10 núcleos.
 

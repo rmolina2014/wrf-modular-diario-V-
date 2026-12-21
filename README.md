@@ -1,10 +1,12 @@
 # wrf-modular-diario
 
-Pronóstico diario operativo WRF con asimilación de observaciones EcoWitt (obs nudging) para la provincia de San Juan, Argentina. **v1: ejecución manual** por el operador; la automatización (systemd timer) es etapa 2.
+Repositorio: [rmolina2014/wrf-modular-diario-V-](https://github.com/rmolina2014/wrf-modular-diario-V-) (rama `master`).
+
+Pronóstico diario operativo WRF con asimilación de observaciones EcoWitt (obs nudging) para la provincia de San Juan, Argentina. **v1: ejecución manual** por el operador; el repositorio incluye cuatro ciclos diarios y unidades systemd, que no se instalan por defecto.
 
 ## Objetivo
 
-Todos los días se ejecuta el proceso completo para pronosticar las variables meteorológicas del **día local siguiente** (mañana, hora de San Juan, UTC-3):
+Cada ciclo ejecuta el proceso completo para pronosticar las variables meteorológicas del **día local siguiente** (hora de San Juan, UTC-3):
 
 - **Asimilación** por *observational nudging* (`obs_nudge_opt=1`) con las observaciones EcoWitt, **hasta t0**.
 - **Pronóstico libre** desde t0: el modelo corre solo, sin observaciones, hasta el fin del día objetivo.
@@ -26,11 +28,22 @@ Mismo esquema que `wrf-modular-V1`. Las observaciones solo existen hasta el mome
 |---|---|---|
 | Ciclo GFS / inicio del modelo | 06Z | `--ciclo` o `CICLO_GFS` en `.env` |
 | Horas de asimilación | 12 h (t0 = 18Z) | `--asim-hours` o `ASIM_HOURS` |
-| Horizonte libre | el necesario para llegar al fin del día local siguiente (33 h) | `--horizon-h` o `--run-hours` (total) |
+| Horizonte libre | el necesario para llegar al fin del día local siguiente | `--horizon-h` o `--run-hours` (total) |
 | Huso del día objetivo | UTC-3 | `HUSO_LOCAL_H` |
 
+Con `scripts/run_ciclo.sh <HH>` (12 h de asimilación y día objetivo = fecha del ciclo + 1):
+
+| Ciclo | t0 | Pronóstico libre | Duración total |
+|---|---|---:|---:|
+| 00Z | 12Z del mismo día | 39 h | 51 h |
+| 06Z (default) | 18Z del mismo día | 33 h | 45 h |
+| 12Z | 00Z del día siguiente | 27 h | 39 h |
+| 18Z | 06Z del día siguiente | 21 h | 33 h |
+
+El ciclo 18Z no cubre la madrugada del día objetivo: sus primeras 3 h locales (00–03 ART) caen dentro de la ventana de asimilación. Si se llama a `run_diario.sh` sin `--dia-objetivo`, el objetivo es el día local siguiente al de `t0` (equivalente a los ciclos 00/06/12; para 18Z usar `run_ciclo.sh`).
+
 - `fdda_end = asim_hours × 60` min: el nudging se apaga en t0.
-- Solo entran a `OBS_DOMAIN101` las observaciones de `[start, t0]`; ninguna posterior a t0. Se asimilan todas las estaciones con datos (sin hold-out).
+- Solo entran a `OBS_DOMAIN101` las observaciones de `[start, t0]`; ninguna posterior a t0. Por defecto se asimilan todas las estaciones con datos; con `--holdout` se excluyen las de evaluación.
 - `run_hours` debe ser múltiplo de 3 h (las condiciones de borde llegan cada 3 h).
 - Los productos (mapas y CSV) cubren el día objetivo; en el CSV cada fila lleva `lead_h` y `fase` (`asimilacion` / `pronostico_libre`).
 
@@ -38,17 +51,34 @@ Mismo esquema que `wrf-modular-V1`. Las observaciones solo existen hasta el mome
 
 ```
 wrf-modular-diario/
-├── run_diario.sh                 # Wrapper manual (loading .env + log)
+├── run_diario.sh                 # Wrapper manual (carga .env + log)
 ├── scripts/
 │   ├── pipeline_diario.py        # Orquestador del flujo diario
+│   ├── run_ciclo.sh              # Wrapper de los ciclos 00/06/12/18 (hold-out)
 │   ├── run_wps_diario.sh         # WPS: ungrib + metgrid (start -> start+run_hours)
 │   ├── extraer_valores.py        # CSV de valores del pronóstico (estaciones y dominio)
-│   └── generar_producto.py       # Mapas de pronóstico por tiempo válido
+│   ├── generar_producto.py       # Mapas de pronóstico por tiempo válido
+│   ├── verificar_diario.py       # Verificación diferida (métricas e informes)
+│   └── verificar_nudging.py      # Diagnóstico del apagado del nudging
+├── app/streamlit_app.py          # Interfaz web local
 ├── config/
 │   ├── estaciones.json           # Catálogo de estaciones EcoWitt
 │   └── preflight_config.json     # Umbrales de chequeos previos a WRF
-├── src/                          # Flujo modular (ingesta, calidad, asimilación, modelo, preflight)
-├── tests/                        # Tests de la ventana temporal y del preflight (pytest)
+├── src/                          # Flujo modular
+│   ├── ingesta/                  # EcoWitt y GFS
+│   ├── calidad/                  # QC de observaciones
+│   ├── asimilacion/              # Little_R y OBS_DOMAIN101
+│   ├── modelo/                   # namelist, WPS, WRF y chequeo de nudging
+│   ├── preflight/                # Chequeos bloqueantes
+│   ├── verificacion/             # Pares modelo-obs, métricas y líneas base
+│   └── ui/                       # Lectura de valores y tabla HTML
+├── tests/                        # Tests de ventana, selección, preflight, interfaz y verificación
+├── docs/
+│   ├── informe_ejecucion_2026-11-25_00z.md  # Postmortem: GFS f018 incompleto
+│   └── archify/                  # Diagramas HTML interactivos
+├── PLAN.md                       # Plan de trabajo, decisiones y brecha vs SMN
+├── pro_17122026.md / .json       # Informe y datos horarios del pronóstico 17/12
+├── conf_inicial_17122026.md      # Snapshot de configuración de esa prueba
 ├── namelist.input                # Base (fechas, run_hours y fdda_end se reescriben cada día)
 ├── wps_sanjuan/                  # Trabajo WPS (geo_em estático + gfs_data + met_em)
 ├── data/raw/                     # Históricos EcoWitt del día (versionado)
@@ -63,19 +93,19 @@ wrf-modular-diario/
 │       ├── preflight_diario.json
 │       ├── informe_diario.md
 │       └── estado.json
-└── deploy/systemd/               # Etapa 2 (service + timer, no instalados)
+└── deploy/systemd/               # service + timers (no instalados por defecto)
 ```
 
 ## Configuración inicial
 
 1. Copiar `.env.template` a `.env` y completar:
    - `ECOWITT_APP_KEY` / `ECOWITT_API_KEY` (y las de ECOHUMUS si corresponde).
-   - Rutas WRF locales (`LOCAL_WRF_DIR`, `WPS_DIR`, `WRF_EJECUTABLES`, `GEOG_DATA_PATH`, `MPIRUN`, `WRF_NP`, `VALIDATION_PYTHON`).
-   - Opcional: `CICLO_GFS`, `ASIM_HOURS`, `HUSO_LOCAL_H` (ver Protocolo temporal).
+   - Rutas WRF locales (`LOCAL_WRF_DIR`, `WRF_ENV_BASH`, `WRF_BASE`, `WPS_DIR`, `WRF_EJECUTABLES`, `GEOG_DATA_PATH`, `MPIRUN`, `WRF_NP`, `VALIDATION_PYTHON`).
+   - Opcional: `CICLO_GFS`, `ASIM_HOURS`, `HUSO_LOCAL_H` (ver Protocolo temporal), `GFS_RES` (`0p50` por defecto, `0p25` para sensibilidad), `KEEP_GFS`, `OBS_MIN_COBERTURA_ESTACION` y `OBS_CADENCIA_MIN`.
 
-El `.env` **no se sube al repositorio**. El host debe operar en **UTC** (`TZ=UTC`, ya fijado por `run_diario.sh`): WRF y las observaciones trabajan en UTC.
+El `.env` **no se sube al repositorio**. El host debe operar en **UTC** (`TZ=UTC`, fijado por `run_diario.sh` y `run_ciclo.sh` si no hay otro valor): WRF y las observaciones trabajan en UTC.
 
-2. Verificar que exista el entorno Python con las dependencias (`xarray`, `netCDF4`, `pandas`, `python-dotenv`, `requests`, `matplotlib`). En esta PC: `/home/pgich/anaconda3/envs/wrf-operativo-p3/bin/python`.
+2. Verificar que exista el entorno Python con las dependencias de `pyproject.toml` (`numpy>=2`, `pandas`, `xarray`, `netCDF4`, `matplotlib`, `python-dotenv`, `requests`, `streamlit`, etc.). En esta PC: `/home/pgich/anaconda3/envs/wrf-operativo-p3/bin/python` (es el intérprete al que se refiere `python` en los ejemplos).
 
 ## Uso manual (v1)
 
@@ -92,9 +122,13 @@ cd /home/pgich/wrf-modular-diario-V-
 ./run_diario.sh --fecha 2026-10-13            # fecha específica
 ./run_diario.sh --asim-hours 6 --ciclo 12     # otra ventana de asimilación / ciclo
 ./run_diario.sh --horizon-h 24                # horizonte libre fijo
+./run_diario.sh --dia-objetivo 2026-12-17 --holdout   # fijar día local y excluir evaluación
 ./run_diario.sh --continue-sin-obs            # GFS puro si faltan obs (degradado)
 ./run_diario.sh --skip-wrf                    # solo preparar material hasta OBS_DOMAIN101
+./scripts/run_ciclo.sh 12                     # ciclo 12Z: día objetivo = mañana, con hold-out
 ```
+
+Las opciones `--force` (re-descargar observaciones), `--skip-products` (sin mapas) y `--reintentos` también están disponibles; la lista completa está en `python scripts/pipeline_diario.py --help` con el intérprete del entorno del proyecto.
 
 ### Horario recomendado
 
@@ -124,10 +158,19 @@ El pipeline toma un **bloqueo** (`logs/corrida.lock`) para no pisar el run dir W
 ## Tests
 
 ```bash
-python -I -m pytest tests/
+/home/pgich/anaconda3/envs/wrf-operativo-p3/bin/python -I -m pytest tests/
 ```
 
-Cubren el cálculo de la ventana, el filtrado de observaciones y el preflight 2.2.7. No ejecutan WRF ni usan la red.
+Cubren el cálculo de la ventana, los cuatro ciclos, el filtrado de observaciones, el preflight 2.2.7, el chequeo de nudging, la interfaz y la verificación. No ejecutan WRF ni usan la red. Usar el entorno del proyecto: con el Python base del sistema el test de Streamlit falla por incompatibilidad entre `pyarrow` y `numpy` 1.26.
+
+## Casos de referencia y documentación
+
+- `pro_17122026.md` y `pro_17122026.json`: informe horario y datos para consumo web del pronóstico del 17/12/2026 (corrida `2026-12-16_12z`, `EJECUTADO`, nudging `OK`).
+- `conf_inicial_17122026.md`: instantánea de la configuración WRF/namelist, rutas y parámetros de esa prueba (sin secretos).
+- `docs/informe_ejecucion_2026-11-25_00z.md`: análisis de una corrida fallida por descarga incompleta de GFS (`f018`) y `met_em` truncado; allí están las acciones correctivas pendientes.
+- `PLAN.md`: decisiones de los cuatro ciclos, hold-out, verificación diferida, reforecast y brecha frente al SMN.
+- `docs/archify/`: diagramas HTML interactivos de la arquitectura (generados, no editar a mano).
+- Los productos de cada corrida quedan en `outputs/YYYY-MM-DD_<ciclo>z/`; el informe, el CSV de valores, `estado.json` y los mapas se versionan, los `wrfout` no.
 
 ## Cuatro ciclos diarios (00/06/12/18 UTC)
 

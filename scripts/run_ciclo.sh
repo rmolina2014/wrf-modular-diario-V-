@@ -27,5 +27,7 @@ fi
 OBJETIVO="$(date -u -d "${FECHA} +1 day" +%Y-%m-%d)"
 
 echo "Ciclo ${CICLO}Z | fecha GFS ${FECHA} | día objetivo local ${OBJETIVO} | ahora ${HORA_UTC}Z"
+# Por defecto se asimilan todas las estaciones con datos suficientes;
+# pasar --holdout explícitamente para reservar las de rol=evaluacion.
 exec ./run_diario.sh --fecha "$FECHA" --ciclo "$CICLO" --asim-hours 12 \
-    --dia-objetivo "$OBJETIVO" --holdout "$@"
+    --dia-objetivo "$OBJETIVO" "$@"

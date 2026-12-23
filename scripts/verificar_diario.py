@@ -7,7 +7,11 @@ Usa el CSV `valores_pronostico_estaciones.csv` de la corrida y el histórico de
 
 Uso:
   python scripts/verificar_diario.py --caso outputs/2026-10-22_06z
-  python scripts/verificar_diario.py --caso outputs/2026-10-22_06z --sin-holdout
+  python scripts/verificar_diario.py --caso outputs/2026-10-21_12z --sin-holdout
+
+Por default respeta ``holdout`` de ``estado.json``: con hold-out verifica las 3
+estaciones de evaluación (rótulo ``holdout``); sin él, todas (``asimilado``).
+Para corridas viejas sin ese campo, usar ``--sin-holdout`` cuando corresponda.
 """
 
 import argparse
@@ -292,14 +296,24 @@ def _informe(destino: Path, meta: dict, df: pd.DataFrame, extremos: pd.DataFrame
             r = _metricas_var(df[df["lead_h"] == lead], "t2_c")
             lineas.append(f"| {lead:g} | {vals[0]} | {vals[1]} | {_fmt(r['rmse'])} |")
 
-    lineas += ["", "## Notas", "",
-               "- Verificación diferida: las observaciones del día objetivo se descargan después de la corrida.",
-               "- Viento observado y modelado a 10 m; la altura real del sensor EcoWitt puede diferir.",
-               "- Tmin/Tmax se informan solo si la obs cubre ≥90 % de las horas del pronóstico; "
-               "el modelo usa salida horaria y las obs datos de 10 min.",
-               "- PSFC compara presión de superficie del punto de grilla con la presión absoluta "
-               "de la estación; la diferencia de altura introduce un sesgo sistemático.",
-               ""]
+    notas = [
+        "- Verificación diferida: las observaciones del día objetivo se descargan después de la corrida.",
+    ]
+    if meta["conjunto"] == "asimilado":
+        notas.append(
+            "- Conjunto `asimilado`: las obs usadas son posteriores a t0 (fuera de la ventana de "
+            "asimilación), pero esas mismas estaciones aportaron observaciones al nudging antes "
+            "de t0; **no es una verificación espacialmente independiente**."
+        )
+    notas += [
+        "- Viento observado y modelado a 10 m; la altura real del sensor EcoWitt puede diferir.",
+        "- Tmin/Tmax se informan solo si la obs cubre ≥90 % de las horas del pronóstico; "
+        "el modelo usa salida horaria y las obs datos de 10 min.",
+        "- PSFC compara presión de superficie del punto de grilla con la presión absoluta "
+        "de la estación; la diferencia de altura introduce un sesgo sistemático.",
+        "",
+    ]
+    lineas += ["", "## Notas", ""] + notas
     destino.write_text("\n".join(lineas), encoding="utf-8")
 
 
@@ -308,6 +322,25 @@ def _rmse_por_lead(df: pd.DataFrame, var: str) -> dict:
     for lead, s in df.groupby("lead_h"):
         out[float(lead)] = _metricas_var(s, var)
     return out
+
+
+def seleccion_estaciones(estado: dict, evaluacion: set, disponibles: set,
+                         sin_holdout: bool = False) -> tuple[set, str]:
+    """Elige estaciones y rótulo según cómo se hizo la corrida (estado.json).
+
+    Si ``estado.json`` registra ``holdout``, se respeta: ``true`` verifica las de
+    ``rol=evaluacion`` (rótulo ``holdout``), ``false`` verifica todas (``asimilado``).
+    En corridas viejas sin esa clave se asume hold-out salvo ``--sin-holdout``.
+    """
+    if "holdout" in estado:
+        usar_holdout = bool(estado["holdout"]) and not sin_holdout
+    else:
+        usar_holdout = bool(evaluacion) and not sin_holdout
+    if usar_holdout and not (evaluacion & disponibles):
+        logger.warning("No hay estaciones de evaluación en el CSV; se verifica con todas (asimilado).")
+        usar_holdout = False
+    estaciones = (evaluacion & disponibles) if usar_holdout else disponibles
+    return estaciones, ("holdout" if usar_holdout else "asimilado")
 
 
 def main() -> int:
@@ -319,7 +352,8 @@ def main() -> int:
     ap.add_argument("--obs-dir", type=Path, default=ROOT / "data" / "raw")
     ap.add_argument("--estaciones-json", type=Path, default=ROOT / "config" / "estaciones.json")
     ap.add_argument("--salida", type=Path, default=None, help="default: <caso>/verificacion")
-    ap.add_argument("--sin-holdout", action="store_true", help="verificar con todas las estaciones")
+    ap.add_argument("--sin-holdout", action="store_true",
+                    help="forzar verificación con todas las estaciones (o corridas viejas sin holdout en estado.json)")
     ap.add_argument("--clima-dias", type=int, default=30)
     args = ap.parse_args()
 
@@ -346,13 +380,11 @@ def main() -> int:
 
     catalogo = P.cargar_catalogo(args.estaciones_json)
     evaluacion = P.estaciones_holdout(catalogo)
-    usar_holdout = bool(evaluacion) and not args.sin_holdout
     disponibles = set(modelo["estacion"].unique())
-    if usar_holdout and not (evaluacion & disponibles):
-        logger.warning("No hay estaciones de evaluación en el CSV; se verifica con todas (asimilado).")
-        usar_holdout = False
-    estaciones = (evaluacion & disponibles) if usar_holdout else disponibles
-    conjunto = "holdout" if usar_holdout else "asimilado"
+    estado = P.leer_estado(caso)
+    estaciones, conjunto = seleccion_estaciones(
+        estado, evaluacion, disponibles, sin_holdout=args.sin_holdout
+    )
 
     obs = P.cargar_obs(args.obs_dir, inicio - timedelta(minutes=30),
                        fin + timedelta(hours=1), estaciones=estaciones)

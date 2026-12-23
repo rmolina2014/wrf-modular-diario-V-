@@ -11,7 +11,8 @@ Group=pgich
 WorkingDirectory=/home/pgich/wrf-modular-diario-V-
 ExecStart=/home/pgich/wrf-modular-diario-V-/scripts/run_ciclo.sh %i
 Environment=TZ=UTC
-TimeoutStartSec=7200
+# 6 h: la corrida 4 km con GFS 0.25° tarda ~2,3 h (antes: 7200 = 2 h)
+TimeoutStartSec=21600
 Nice=10
 StandardOutput=journal
 StandardError=journal

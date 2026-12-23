@@ -103,6 +103,36 @@ def _modelo_horario():
     })
 
 
+def test_seleccion_estaciones_respeta_holdout_false():
+    """Una corrida sin hold-out se verifica con todas y se rotula 'asimilado'."""
+    catalogo = P.cargar_catalogo(ROOT / "config" / "estaciones.json")
+    evaluacion = P.estaciones_holdout(catalogo)
+    disponibles = set(catalogo)
+    estaciones, conjunto = vd.seleccion_estaciones({"holdout": False}, evaluacion, disponibles)
+    assert conjunto == "asimilado"
+    assert estaciones == disponibles
+
+
+def test_seleccion_estaciones_respeta_holdout_true():
+    """Una corrida con hold-out se verifica solo con las reservadas y se rotula 'holdout'."""
+    catalogo = P.cargar_catalogo(ROOT / "config" / "estaciones.json")
+    evaluacion = P.estaciones_holdout(catalogo)
+    estaciones, conjunto = vd.seleccion_estaciones({"holdout": True}, evaluacion, set(catalogo))
+    assert conjunto == "holdout"
+    assert estaciones == evaluacion
+
+
+def test_seleccion_estaciones_legado_sin_holdout():
+    """Sin clave holdout en estado.json: se asume hold-out salvo --sin-holdout."""
+    catalogo = P.cargar_catalogo(ROOT / "config" / "estaciones.json")
+    evaluacion = P.estaciones_holdout(catalogo)
+    disponibles = set(catalogo)
+    estaciones, conjunto = vd.seleccion_estaciones({}, evaluacion, disponibles)
+    assert (conjunto, estaciones) == ("holdout", evaluacion)
+    estaciones, conjunto = vd.seleccion_estaciones({}, evaluacion, disponibles, sin_holdout=True)
+    assert (conjunto, estaciones) == ("asimilado", disponibles)
+
+
 def test_extremos_ventanas_smn():
     horas = pd.date_range("2026-10-22 00:00", periods=24, freq="h")
     modelo = pd.DataFrame({"estacion": ["A"] * 24, "valid_utc": horas,

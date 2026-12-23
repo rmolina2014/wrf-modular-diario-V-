@@ -1,6 +1,9 @@
 """Tests de los 4 ciclos diarios: día objetivo anclado y hold-out opt-in."""
 
 import importlib.util
+import os
+import shutil
+import subprocess
 import sys
 from datetime import datetime
 from pathlib import Path
@@ -38,6 +41,32 @@ def test_cuatro_ciclos_cubren_el_mismo_dia_objetivo(ciclo, total, horizonte):
 def test_dia_objetivo_anterior_a_t0_es_invalido():
     with pytest.raises(ValueError):
         pd_mod.calcular_ventana("2026-10-22", "18", 12, dia_objetivo="2026-10-22")
+
+
+def test_run_ciclo_pasa_holdout_solo_cuando_se_pide(tmp_path):
+    """run_ciclo.sh no agrega --holdout por defecto pero lo reenvía si se solicita."""
+    scripts = tmp_path / "scripts"
+    scripts.mkdir()
+    shutil.copy(ROOT / "scripts" / "run_ciclo.sh", scripts / "run_ciclo.sh")
+    fake = tmp_path / "run_diario.sh"
+    fake.write_text('#!/bin/bash\nprintf "%s\\n" "$@" > "$FAKE_ARGS"\n', encoding="utf-8")
+    fake.chmod(0o755)
+    args_file = tmp_path / "args.txt"
+    env = {**os.environ, "FAKE_ARGS": str(args_file)}
+
+    def correr(*extra):
+        subprocess.run(["bash", str(scripts / "run_ciclo.sh"), "06", *extra],
+                       env=env, capture_output=True, text=True, check=True)
+        return args_file.read_text(encoding="utf-8").splitlines()
+
+    base = correr()
+    assert "--holdout" not in base
+    assert "--ciclo" in base and "06" in base
+    assert "--asim-hours" in base and "12" in base
+    assert "--dia-objetivo" in base
+
+    con_holdout = correr("--holdout")
+    assert "--holdout" in con_holdout
 
 
 def test_cobertura_separa_asimilables_del_holdout(tmp_path):

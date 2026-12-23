@@ -149,7 +149,7 @@ La corrida necesita las observaciones hasta **t0 (18Z con los defaults)**, así 
 
 1. **Observaciones:** histórico EcoWitt de la ventana `[start, t0]` → QC → `obs_flat.json`, `littler`, `OBS_DOMAIN101`.
    - Solo se asimilan las estaciones que **aportan datos suficientes** en la ventana `[start, t0]`: al menos el 50 % de los registros esperables (`OBS_MIN_COBERTURA_ESTACION=0.5`, cadencia `OBS_CADENCIA_MIN=5` min; 72 de 144 con 12 h). Las que no llegan (o no traen ningún dato) quedan fuera de `obs_flat.json`, Little_R y `OBS_DOMAIN101`, y se listan en el log, en `estado.json` (`estaciones_excluidas`) y en `informe.md`.
-   - Entre las que sí aportan datos se asimilan **todas**. Con `--holdout` se excluyen las de `rol=evaluacion` (verificación independiente); los timers de tesis lo usan.
+   - Entre las que sí aportan datos se asimilan **todas** (incluidas las de `rol=evaluacion`, que también se registran en `estado.json` con `holdout=false`). Con `--holdout` se excluyen las de `rol=evaluacion` para verificación independiente; los ciclos automáticos **no** lo usan.
    - Si la cobertura en la ventana no alcanza los umbrales (`OBS_MIN_REGISTROS=60`, `OBS_MIN_ESTACIONES=3`), se bloquea con estado `SIN_OBS` salvo `--continue-sin-obs`. Sin ningún registro en la ventana se bloquea siempre.
 2. **GFS:** verifica los horarios `f000..f<run_hours>` cada 3 h del ciclo y los descarga (`GFS_RES=0p25` por defecto, GFS 0.25°; ~2–3 GB por ciclo). Tras generar `met_em` el GFS se purga salvo `KEEP_GFS=1`.
 3. **WPS:** `run_wps_diario.sh` (geogrid solo si falta `geo_em`) → `met_em` → copia al run dir WRF.
@@ -193,8 +193,10 @@ del día objetivo local (siempre el día siguiente a la fecha del ciclo):
 ./scripts/run_ciclo.sh 18       # ciclo 18Z: t0 06Z del día siguiente, objetivo día+1
 ```
 
-`run_ciclo.sh` deduce la fecha GFS (si el ciclo aún no ocurrió hoy, usa ayer), pasa
-`--dia-objetivo fecha+1`, `--asim-hours 12` y `--holdout`.
+`run_ciclo.sh` deduce la fecha GFS (si el ciclo aún no ocurrió hoy, usa ayer) y pasa
+`--dia-objetivo fecha+1` y `--asim-hours 12`, sin `--holdout` (todas las estaciones con
+datos suficientes). Para una corrida de evaluación con hold-out:
+`./scripts/run_ciclo.sh 06 --holdout`.
 
 Timers systemd (no instalados por defecto):
 
@@ -231,13 +233,15 @@ Por defecto escucha en `localhost`. Para abrirla a otras máquinas hay que agreg
 
 La verificación es **diferida**: las observaciones del día objetivo todavía no existen cuando
 termina la corrida. El verificador se ejecuta cuando el histórico EcoWitt ya cubre el período
-(día siguiente, D+2 en UTC) y usa el CSV `valores_pronostico_estaciones.csv` (`lead_h`, `fase`)
-contra las estaciones con `rol=evaluacion`:
+(día siguiente, D+2 en UTC) y usa el CSV `valores_pronostico_estaciones.csv` (`lead_h`, `fase`).
+Lee `estado.json` para respetar cómo se hizo la corrida: con `holdout=true` verifica las 3
+estaciones de `rol=evaluacion` (rótulo `holdout`); con `holdout=false` verifica todas las
+disponibles (rótulo `asimilado`). En corridas viejas sin ese campo se usa `--sin-holdout`
+cuando corresponda:
 
 ```bash
-python scripts/verificar_diario.py --caso outputs/2026-10-22_06z
-python scripts/verificar_diario.py --caso outputs/2026-10-21_12z --t0 2026-10-21_12:00:00
-python scripts/verificar_diario.py --caso outputs/2026-10-22_06z --sin-holdout
+python scripts/verificar_diario.py --caso outputs/2026-10-22_06z          # holdout=false → 8 estaciones, "asimilado"
+python scripts/verificar_diario.py --caso outputs/2026-10-21_12z --t0 2026-10-21_12:00:00 --sin-holdout
 ```
 
 Escribe en `<caso>/verificacion/`:

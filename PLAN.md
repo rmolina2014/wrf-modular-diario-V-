@@ -44,7 +44,7 @@ start = <fecha> <ciclo>Z     t0 = start + asim_hours     end = start + run_hours
 | 4 ciclos/día, 72 h determinístico | 4 ciclos/día, ~39–57 h (día objetivo completo) |
 | 4D-LETKF, 40 miembros, 10 fuentes de obs | Nudging superficial EcoWitt (5-min) |
 | Ensamble multifísico de 20 miembros | 1 miembro; ensamble como trabajo futuro |
-| Verificación diaria vs 101 estaciones + calibración | Verificación vs 3 estaciones hold-out + baselines |
+| Verificación diaria vs 101 estaciones + calibración | Verificación según `estado.json` (todas o 3 hold-out) + baselines |
 | Operación en HPC con monitoreo y métricas | PC única, systemd, registro y healthcheck |
 
 ## 4. Paquetes de trabajo
@@ -54,11 +54,14 @@ start = <fecha> <ciclo>Z     t0 = start + asim_hours     end = start + run_hours
   de ese día (múltiplo de 3 h).
 - `GFS_RES` (default `0p25`) en descarga, verificación de tamaño y nombres
   (`gfs.t<HH>z.pgrb2.0p25.f<FFF>` por defecto; configurable con `GFS_RES`).
-- `--holdout`: reinsertar el filtro `rol=evaluacion` en `OBS_DOMAIN101` y contar
-  asimilables en los umbrales.
+- `--holdout` (opt-in): reinsertar el filtro `rol=evaluacion` en `OBS_DOMAIN101` y contar
+  asimilables en los umbrales. Los ciclos automáticos **no** lo usan; se pasa a mano para
+  evaluación independiente (`./scripts/run_ciclo.sh 06 --holdout`).
 - Wrapper `scripts/run_ciclo.sh <HH>`: calcula la fecha GFS (si `HH` aún no ocurrió hoy,
-  usa ayer) y pasa `--ciclo`, `--dia-objetivo fecha+1`, `--asim-hours 12`, `--holdout`.
-- Timers systemd: 13:30, 19:30, 01:30 y 07:30 UTC (≈2 h después de cada t0).
+  usa ayer) y pasa `--ciclo`, `--dia-objetivo fecha+1`, `--asim-hours 12` (y reenvía
+  argumentos extra como `--holdout`).
+- Timers systemd: 13:30, 19:30, 01:30 y 07:30 UTC (≈2 h después de cada t0), con
+  `TimeoutStartSec=21600` (6 h) para cubrir corridas 4 km de ~2,3 h.
 - Purga de GFS por ciclo y retención (wrfout 72 h, met_em 7 días, productos 90 días).
 
 ### WP-2 · Verificación diferida (completado)

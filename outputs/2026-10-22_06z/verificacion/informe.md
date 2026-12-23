@@ -119,6 +119,7 @@
 ## Notas
 
 - Verificación diferida: las observaciones del día objetivo se descargan después de la corrida.
+- Conjunto `asimilado`: las obs usadas son posteriores a t0 (fuera de la ventana de asimilación), pero esas mismas estaciones aportaron observaciones al nudging antes de t0; **no es una verificación espacialmente independiente**.
 - Viento observado y modelado a 10 m; la altura real del sensor EcoWitt puede diferir.
 - Tmin/Tmax se informan solo si la obs cubre ≥90 % de las horas del pronóstico; el modelo usa salida horaria y las obs datos de 10 min.
 - PSFC compara presión de superficie del punto de grilla con la presión absoluta de la estación; la diferencia de altura introduce un sesgo sistemático.

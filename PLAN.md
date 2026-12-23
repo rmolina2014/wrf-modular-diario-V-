@@ -62,7 +62,8 @@ start = <fecha> <ciclo>Z     t0 = start + asim_hours     end = start + run_hours
   argumentos extra como `--holdout`).
 - Timers systemd: 13:30, 19:30, 01:30 y 07:30 UTC (≈2 h después de cada t0), con
   `TimeoutStartSec=21600` (6 h) para cubrir corridas 4 km de ~2,3 h.
-- Purga de GFS por ciclo y retención (wrfout 72 h, met_em 7 días, productos 90 días).
+- Integridad de datos: GFS baja a `.part` y se renombra tras validar Content-Length + `GRIB`/`7777` (3 reintentos con esperas de 10 s y 30 s, SIN_GFS si falta); `run_wps_diario.sh` limpia `met_em` previos y exige `Successful completion` en `<prog>.log` o `<prog>.log.0000`; cada `met_em` se abre con netCDF4 (fecha y dimensiones) antes de propagarlo y solo entonces se purga el GFS; `geo_em.d01.nc` se compara con `namelist.wps.template` (DX/DY/dimensiones/proyección), se respalda como `.bak` si no coincide, lo regenera `run_wps_diario.sh` y se verifica de nuevo.
+- Espacio libre `recursos.espacio_min_gb=40` (SIN_ESPACIO antes de descargar GFS) y retención configurable en `preflight_config.json` tras confirmar obs y GFS: `wrfout` 72 h, `met_em` 7 días (en `wps_sanjuan` y copias de `run_wrf`) y `gfs_data` 3 días (salvo `KEEP_GFS=1`); exige mtime y fecha del nombre viejos y contención dentro de `run_wrf`/`wps_sanjuan`/`outputs`, excluyendo `outputs/*/corrida_*`, CSV, informes, mapas y symlinks. `FILE:*` y `GRIBFILE.*` se borran tras validar todos los `met_em`. `--dry-run` no borra nada.
 
 ### WP-2 · Verificación diferida (completado)
 - `src/verificacion/pares.py`: CSV del modelo (horario, `lead_h`/`fase`) ↔ EcoWitt

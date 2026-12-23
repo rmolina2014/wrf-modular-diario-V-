@@ -50,9 +50,25 @@ sed -e "s/START_DATE/${START_DATE}/g" \
 echo "start_date = ${START_DATE} / end_date = ${END_DATE}"
 echo "geog_data_path = ${GEOG_DATA_PATH}"
 
+# Limpiar met_em y logs anteriores: nunca reutilizar salidas de otro ciclo ni un
+# "Successful completion" viejo en el log. Según la versión de WPS los logs se
+# escriben como <prog>.log o <prog>.log.0000; se aceptan y limpian ambos.
+rm -f met_em.d01.*.nc geogrid.log geogrid.log.0000 ungrib.log ungrib.log.0000 metgrid.log metgrid.log.0000
+
+completion_ok() {
+    local prog=$1 log
+    for log in "${prog}.log" "${prog}.log.0000"; do
+        if [ -f "$log" ] && grep -q "Successful completion" "$log"; then
+            return 0
+        fi
+    done
+    return 1
+}
+
 if [ ! -f geo_em.d01.nc ]; then
     echo "geogrid.exe (generando geo_em.d01.nc estático)..."
     ./geogrid.exe
+    completion_ok geogrid || { echo "ERROR: geogrid no informó Successful completion"; exit 1; }
 else
     echo "geogrid omitido: geo_em.d01.nc ya existe"
 fi
@@ -62,9 +78,11 @@ ls gfs_data/${FECHA}_${HORA}/ > /dev/null 2>&1 || { echo "No hay GFS en gfs_data
 rm -f FILE:* GRIBFILE.*
 ./link_grib.csh gfs_data/${FECHA}_${HORA}/
 ./ungrib.exe
+completion_ok ungrib || { echo "ERROR: ungrib no informó Successful completion"; exit 1; }
 
 echo "metgrid.exe..."
 ./metgrid.exe
+completion_ok metgrid || { echo "ERROR: metgrid no informó Successful completion"; exit 1; }
 
 echo "WPS DIARIO COMPLETADO (${HORAS}h)"
 ls -la met_em.d01.*

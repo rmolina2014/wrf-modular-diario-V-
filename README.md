@@ -151,18 +151,19 @@ La corrida necesita las observaciones hasta **t0 (18Z con los defaults)**, así 
    - Solo se asimilan las estaciones que **aportan datos suficientes** en la ventana `[start, t0]`: al menos el 50 % de los registros esperables (`OBS_MIN_COBERTURA_ESTACION=0.5`, cadencia `OBS_CADENCIA_MIN=5` min; 72 de 144 con 12 h). Las que no llegan (o no traen ningún dato) quedan fuera de `obs_flat.json`, Little_R y `OBS_DOMAIN101`, y se listan en el log, en `estado.json` (`estaciones_excluidas`) y en `informe.md`.
    - Entre las que sí aportan datos se asimilan **todas** (incluidas las de `rol=evaluacion`, que también se registran en `estado.json` con `holdout=false`). Con `--holdout` se excluyen las de `rol=evaluacion` para verificación independiente; los ciclos automáticos **no** lo usan.
    - Si la cobertura en la ventana no alcanza los umbrales (`OBS_MIN_REGISTROS=60`, `OBS_MIN_ESTACIONES=3`), se bloquea con estado `SIN_OBS` salvo `--continue-sin-obs`. Sin ningún registro en la ventana se bloquea siempre.
-2. **GFS:** verifica los horarios `f000..f<run_hours>` cada 3 h del ciclo y los descarga (`GFS_RES=0p25` por defecto, GFS 0.25°; ~2–3 GB por ciclo). Tras generar `met_em` el GFS se purga salvo `KEEP_GFS=1`.
-3. **WPS:** `run_wps_diario.sh` (geogrid solo si falta `geo_em`) → `met_em` → copia al run dir WRF.
-4. **Namelist diario:** `start=<fecha> <ciclo>Z`, `run_hours`, `obs_nudge_opt=1`, `fdda_end=asim_hours*60`.
-5. **Preflight** (bloqueante, sección 2.2) → **real.exe** → **wrf.exe nudged** (reintentos 5). El chequeo **2.2.7** bloquea la corrida si hay observaciones fuera de `[start, t0]` o si `fdda_end` no coincide con la ventana de asimilación.
-6. **Producto:** CSV de valores + mapas T2/RH/PSFC/viento del día objetivo + `indice.html` + `informe_diario.md` + `estado.json`.
+2. **Disco y retención:** confirmadas las observaciones y la disponibilidad del GFS (antes de exigir espacio o descargar), se aplica la retención de `config/preflight_config.json` (`retencion.wrfout_horas=72`, `met_em_dias=7`, `gfs_dias=3`): solo se borra si *mtime y fecha del nombre* son viejos, dentro de `run_wrf`, `wps_sanjuan` u `outputs` (nunca `outputs/*/corrida_*`, CSV, informes ni mapas, ni symlinks), y los restos de `gfs_data` de >3 días salvo `KEEP_GFS=1`. `--dry-run` no borra nada. Después se exige `recursos.espacio_min_gb=40` → estado `SIN_ESPACIO` antes de descargar GFS.
+3. **GFS:** verifica los horarios `f000..f<run_hours>` cada 3 h del ciclo y los descarga (`GFS_RES=0p25` por defecto, GFS 0.25°; ~2–3 GB por ciclo). Cada archivo baja a `<archivo>.part`, se valida por `Content-Length`, cabecera `GRIB` y trailer `7777` (3 reintentos; también se validan los existentes) y recién se renombra; si falta o falla, aborta con `SIN_GFS`. Tras validar todos los `met_em` se borran `FILE:*`, `GRIBFILE.*` y el GFS del ciclo salvo `KEEP_GFS=1`.
+4. **WPS:** `geo_em.d01.nc` se compara con `namelist.wps.template` (DX, DY, dimensiones y proyección); si no coincide se respalda como `.bak` (Python no ejecuta `geogrid`), `run_wps_diario.sh` lo regenera y se vuelve a verificar. `run_wps_diario.sh` borra los `met_em` anteriores y exige `Successful completion` de `geogrid`/`ungrib`/`metgrid` en `<prog>.log` o `<prog>.log.0000`; antes de propagarlos al run dir se abre cada `met_em` con netCDF4 para verificar fecha y dimensiones.
+5. **Namelist diario:** `start=<fecha> <ciclo>Z`, `run_hours`, `obs_nudge_opt=1`, `fdda_end=asim_hours*60`.
+6. **Preflight** (bloqueante, sección 2.2) → **real.exe** → **wrf.exe nudged** (reintentos 5). El chequeo **2.2.7** bloquea la corrida si hay observaciones fuera de `[start, t0]` o si `fdda_end` no coincide con la ventana de asimilación.
+7. **Producto:** CSV de valores + mapas T2/RH/PSFC/viento del día objetivo + `indice.html` + `informe_diario.md` + `estado.json`.
 
 - **Chequeo del apagado del nudging.** Tras `wrf.exe` se lee `wrf_nudged.log` (queda copiado en `<caso>/logs/`): WRF imprime una línea `CALL IN4DOB ... XTIME = x` en cada paso mientras el nudging está activo. Si la última aparece después de `fdda_end` (+ un paso de tiempo), `estado.json` marca `nudging_estado = VIOLADO` y el informe lo advierte. `OK` = el nudging se apagó en t0; `SIN_DIAGNOSTICO` = no hay líneas (revisar `obs_ipf_in4dob = .true.`). Es evidencia indirecta; la prueba definitiva es reiniciar desde un `wrfrst` en t0 con `obs_nudge_opt = 0` y comparar. Para corridas ya hechas: `python scripts/verificar_nudging.py --caso outputs/<ciclo>`.
 - El apagado en `fdda_end` es un corte en escalón: no se usa `obs_idynin`/`obs_dtramp` (rampa de apagado), que dejaría el nudging activo, atenuado, después de t0.
 
 ## Estados posibles (`estado.json`)
 
-`EJECUTADO`, `DRY_RUN`, `PREPARADO`, `SIN_OBS` (bloqueado), `SIN_GFS` (bloqueado), `BLOQUEADO` (preflight o corrida concurrente), `FALLIDO`.
+`EJECUTADO`, `DRY_RUN`, `PREPARADO`, `SIN_OBS` (bloqueado), `SIN_ESPACIO` (bloqueado), `SIN_GFS` (bloqueado), `BLOQUEADO` (preflight o corrida concurrente), `FALLIDO`.
 
 El pipeline toma un **bloqueo** (`logs/corrida.lock`) para no pisar el run dir WRF: si ya hay una corrida en curso, la segunda sale con código 2 y estado `BLOQUEADO`. Un bloqueo obsoleto (proceso muerto o > 6 h) se elimina automáticamente.
 
@@ -172,7 +173,7 @@ El pipeline toma un **bloqueo** (`logs/corrida.lock`) para no pisar el run dir W
 /home/pgich/anaconda3/envs/wrf-operativo-p3/bin/python -I -m pytest tests/
 ```
 
-Cubren el cálculo de la ventana, los cuatro ciclos, el filtrado de observaciones, el preflight 2.2.7, el chequeo de nudging, la interfaz y la verificación. No ejecutan WRF ni usan la red. Usar el entorno del proyecto: con el Python base del sistema el test de Streamlit falla por incompatibilidad entre `pyarrow` y `numpy` 1.26.
+Cubren el cálculo de la ventana, los cuatro ciclos, el filtrado de observaciones, el preflight 2.2.7, el chequeo de nudging, la integridad de GFS/WPS/met_em/geo_em, el espacio en disco y la retención, la interfaz y la verificación. No ejecutan WRF ni usan la red. Usar el entorno del proyecto: con el Python base del sistema el test de Streamlit falla por incompatibilidad entre `pyarrow` y `numpy` 1.26.
 
 ## Casos de referencia y documentación
 

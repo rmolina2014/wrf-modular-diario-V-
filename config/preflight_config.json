@@ -19,6 +19,11 @@
     "run_hours_max": 12
   },
   "recursos": {
-    "espacio_min_gb": 20.0
+    "espacio_min_gb": 40.0
+  },
+  "retencion": {
+    "wrfout_horas": 72,
+    "met_em_dias": 7,
+    "gfs_dias": 3
   }
 }

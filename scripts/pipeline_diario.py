@@ -61,6 +61,8 @@ load_dotenv(ROOT / ".env")
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
 logger = logging.getLogger("pipeline_diario")
 
+from src.ingesta.gfs_downloader import GFSDescargaError  # noqa: E402
+
 # --- Rutas del proyecto ---
 DATA_RAW = ROOT / "data" / "raw"
 WPS_DIR = ROOT / "wps_sanjuan"
@@ -104,6 +106,26 @@ GFS_URLS = {
 GFS_RES = os.environ.get("GFS_RES", "0p25")
 # Con 4 ciclos/día el GFS ocupa ~2-3 GB por ciclo: se borra tras generar met_em salvo KEEP_GFS=1.
 KEEP_GFS = os.environ.get("KEEP_GFS", "0") == "1"
+
+# --- Integridad de datos y disco ---
+PREFLIGHT_CONFIG = ROOT / "config" / "preflight_config.json"
+NAMLIST_WPS_TEMPLATE = WPS_DIR / "namelist.wps.template"
+MAP_PROJ_CODES = {"lambert": 1, "mercator": 2, "polar": 3, "lat-lon": 6}
+FECHA_WRFOUT_RE = re.compile(r"^wrfout_d01_(\d{4}-\d{2}-\d{2}_\d{2}:\d{2}:\d{2})(?:$|\.)")
+FECHA_METEM_RE = re.compile(r"^met_em\.d01\.(\d{4}-\d{2}-\d{2}_\d{2}:\d{2}:\d{2})\.nc$")
+FECHA_GFS_DIR_RE = re.compile(r"^(\d{4}-\d{2}-\d{2})_(\d{2})$")
+
+
+class IntegridadError(RuntimeError):
+    """Fallo de integridad de datos o recursos (sin física ni namelist modificados)."""
+
+
+class GeoEmError(IntegridadError):
+    """geo_em.d01.nc no coincide con namelist.wps.template."""
+
+
+class MetemError(IntegridadError):
+    """Uno o más met_em faltan o no son válidos."""
 
 
 # --------------------------------------------------------------------------
@@ -420,21 +442,6 @@ def requests_head(url: str, timeout: int = 30) -> int:
     return r.status_code
 
 
-def _tamano_esperado_gfs(fecha: str, ciclo: str, fhour: int, fuente: str = "aws") -> Optional[int]:
-    fstr = f"{fhour:03d}"
-    file = f"gfs.t{ciclo}z.pgrb2.{GFS_RES}.f{fstr}"
-    url = GFS_URLS.get(fuente, GFS_URLS["aws"]).format(fecha=fecha.replace("-", ""), ciclo=ciclo, file=file)
-    import requests
-
-    try:
-        r = requests.head(url, timeout=30, allow_redirects=True)
-        if r.status_code == 200:
-            return int(r.headers.get("Content-Length") or 0)
-    except Exception:
-        pass
-    return None
-
-
 def verificar_gfs_completo(fecha: str, ciclo: str, run_hours: int) -> Dict[str, Any]:
     """Comprueba que estén disponibles todos los fhoras 0..run_hours del ciclo."""
     horas = list(range(0, run_hours + 1, 3))
@@ -450,26 +457,19 @@ def verificar_gfs_completo(fecha: str, ciclo: str, run_hours: int) -> Dict[str, 
 
 
 def descargar_gfs(fecha: str, ciclo: str, run_hours: int, fuente: str = "aws") -> int:
-    """Descarga el ciclo GFS 0..run_hours hacia wps_sanjuan/gfs_data/<fecha>_<ciclo>.
+    """Descarga y valida el ciclo GFS 0..run_hours hacia wps_sanjuan/gfs_data/<fecha>_<ciclo>.
 
-    Devuelve cuántos de los ficheros esperados quedaron presentes. Se cuentan por
-    nombre exacto (no con glob) para no contabilizar fhoras de corridas previas.
+    Lanza ``GFSDescargaError`` si algún fichero falla tras los reintentos; el pipeline
+    aborta con ``SIN_GFS`` en vez de propagar datos incompletos. Cuenta los ficheros
+    por nombre exacto (no con glob) para no contabilizar fhoras de corridas previas.
     """
     from src.ingesta.gfs_downloader import GFSDownloader
 
     out = WPS_DIR / "gfs_data" / f"{fecha}_{ciclo}"
     horas = list(range(0, run_hours + 1, 3))
-    # Eliminar archivos truncados (descargas interrumpidas)
-    for fh in horas:
-        fname = f"gfs.t{ciclo}z.pgrb2.{GFS_RES}.f{fh:03d}"
-        p = out / fname
-        if not p.exists():
-            continue
-        esperado = _tamano_esperado_gfs(fecha, ciclo, fh, fuente)
-        if esperado and abs(p.stat().st_size - esperado) > 0.02 * esperado:
-            logger.warning(f"GFS corrupto ({p.stat().st_size} vs {esperado} B): re-descargando {fname}")
-            p.unlink()
-    GFSDownloader(str(out), res=GFS_RES).descargar_ciclo(fecha, ciclo_hora=ciclo, horas_pronostico=horas, fuente=fuente)
+    GFSDownloader(str(out), res=GFS_RES).descargar_ciclo(
+        fecha, ciclo_hora=ciclo, horas_pronostico=horas, fuente=fuente
+    )
     return sum(1 for fh in horas if (out / f"gfs.t{ciclo}z.pgrb2.{GFS_RES}.f{fh:03d}").exists())
 
 
@@ -495,21 +495,373 @@ def ejecutar_wps(fecha: str, ciclo: str, run_hours: int, timeout: int = 7200) ->
         return False, str(log)
 
 
-def propagar_metem(fecha: str, ciclo: str, run_hours: int) -> int:
-    """Copia a real.exe los met_em del ciclo [start, start+run_hours]."""
+# --------------------------------------------------------------------------
+# Integridad de datos (geo_em / met_em) y disco
+# --------------------------------------------------------------------------
+def _cargar_preflight_config(config_path: Optional[Path] = None) -> Dict[str, Any]:
+    src = Path(config_path or PREFLIGHT_CONFIG)
+    try:
+        return json.loads(src.read_text(encoding="utf-8"))
+    except Exception as e:
+        logger.warning(f"No se pudo leer {src}: {e}; se usan valores default.")
+        return {}
+
+
+def leer_namelist_wps(template: Path = NAMLIST_WPS_TEMPLATE) -> Dict[str, Any]:
+    """Lee los parámetros de dominio de namelist.wps.template (no modifica el namelist)."""
+    texto = Path(template).read_text(encoding="utf-8")
+
+    def valor(clave: str, tipo):
+        m = re.search(rf"^\s*{clave}\s*=\s*('[^']*'|[+-]?[0-9]+(?:\.[0-9]*)?)", texto, re.MULTILINE)
+        if not m:
+            raise ValueError(f"Falta {clave} en {template}")
+        s = m.group(1)
+        return s.strip("'") if tipo is str else float(s)
+
+    return {
+        "e_we": int(valor("e_we", float)),
+        "e_sn": int(valor("e_sn", float)),
+        "dx": valor("dx", float),
+        "dy": valor("dy", float),
+        "map_proj": valor("map_proj", str),
+        "ref_lat": valor("ref_lat", float),
+        "ref_lon": valor("ref_lon", float),
+        "truelat1": valor("truelat1", float),
+        "truelat2": valor("truelat2", float),
+        "stand_lon": valor("stand_lon", float),
+    }
+
+
+def verificar_geoem(geo_em: Path, template: Path = NAMLIST_WPS_TEMPLATE) -> Tuple[bool, str]:
+    """Compara DX, DY, dimensiones y proyección de geo_em con namelist.wps.template."""
+    import netCDF4
+
+    cfg = leer_namelist_wps(template)
+    errores = []
+    with netCDF4.Dataset(str(geo_em), "r") as ds:
+        def num_attr(nombre: str, esperado: float, tol: float = 1e-3) -> None:
+            v = getattr(ds, nombre, None)
+            if v is None:
+                errores.append(f"falta atributo {nombre}")
+            elif abs(float(v) - float(esperado)) > tol:
+                errores.append(f"{nombre}={float(v)} != {esperado}")
+
+        num_attr("DX", cfg["dx"])
+        num_attr("DY", cfg["dy"])
+        num_attr("TRUELAT1", cfg["truelat1"])
+        num_attr("TRUELAT2", cfg["truelat2"])
+        num_attr("STAND_LON", cfg["stand_lon"])
+        # geogrid calcula CEN_LAT/CEN_LON a partir del centro de celdas: tolerancia amplia.
+        num_attr("CEN_LAT", cfg["ref_lat"], tol=0.1)
+        num_attr("CEN_LON", cfg["ref_lon"], tol=0.1)
+
+        for nombre, esperado in (("WEST-EAST_GRID_DIMENSION", cfg["e_we"]),
+                                 ("SOUTH-NORTH_GRID_DIMENSION", cfg["e_sn"])):
+            v = getattr(ds, nombre, None)
+            if v is None or int(v) != esperado:
+                errores.append(f"{nombre}={v} != {esperado}")
+
+        mp = getattr(ds, "MAP_PROJ", None)
+        mp_esperado = MAP_PROJ_CODES.get(cfg["map_proj"].lower())
+        if mp is None or mp_esperado is None or int(mp) != mp_esperado:
+            errores.append(f"MAP_PROJ={mp} != {mp_esperado} ({cfg['map_proj']})")
+
+        for nombre, esperado in (("west_east", cfg["e_we"] - 1),
+                                 ("south_north", cfg["e_sn"] - 1),
+                                 ("west_east_stag", cfg["e_we"]),
+                                 ("south_north_stag", cfg["e_sn"])):
+            n = len(ds.dimensions[nombre]) if nombre in ds.dimensions else None
+            if n != esperado:
+                errores.append(f"dimensión {nombre}={n} != {esperado}")
+
+    return (not errores, "; ".join(errores) if errores else "OK")
+
+
+def asegurar_geoem(wps_dir: Optional[Path] = None,
+                   template: Optional[Path] = None) -> Optional[Path]:
+    """Verifica geo_em.d01.nc contra namelist.wps.template; si no coincide, lo respalda.
+
+    No ejecuta geogrid desde Python: la regeneración la hace ``run_wps_diario.sh``,
+    que crea los enlaces a los ejecutables y carga env.bash. Después de WPS se
+    vuelve a verificar con ``confirmar_geoem``.
+    """
+    wps_dir = Path(wps_dir or WPS_DIR)
+    template = Path(template or NAMLIST_WPS_TEMPLATE)
+    geo = wps_dir / "geo_em.d01.nc"
+
+    if not geo.exists():
+        logger.info("geo_em.d01.nc no existe: run_wps_diario.sh lo generará con geogrid")
+        return None
+    ok, motivo = verificar_geoem(geo, template)
+    if ok:
+        logger.info(f"geo_em.d01.nc válido ({motivo})")
+        return geo
+
+    marca = datetime.now().strftime("%Y%m%d_%H%M%S")
+    bak = geo.with_name(f"geo_em.d01.nc.{marca}.bak")
+    i = 1
+    while bak.exists():
+        bak = geo.with_name(f"geo_em.d01.nc.{marca}_{i}.bak")
+        i += 1
+    logger.warning(f"geo_em.d01.nc no coincide con el template ({motivo}): "
+                   f"respaldado como {bak.name}; run_wps_diario.sh lo regenerará")
+    geo.rename(bak)
+    return None
+
+
+def confirmar_geoem(wps_dir: Optional[Path] = None,
+                    template: Optional[Path] = None) -> Path:
+    """Verifica de nuevo geo_em.d01.nc tras ejecutar run_wps_diario.sh."""
+    wps_dir = Path(wps_dir or WPS_DIR)
+    template = Path(template or NAMLIST_WPS_TEMPLATE)
+    geo = wps_dir / "geo_em.d01.nc"
+    if not geo.exists():
+        raise GeoEmError("geo_em.d01.nc no existe tras ejecutar WPS")
+    ok, motivo = verificar_geoem(geo, template)
+    if not ok:
+        raise GeoEmError(f"geo_em.d01.nc tras WPS no coincide con el template: {motivo}")
+    logger.info(f"geo_em.d01.nc verificado tras WPS ({motivo})")
+    return geo
+
+
+def _decodificar_times(raw) -> str:
+    """Decodifica la variable Times de netCDF4 (bytes, str o arreglo de caracteres)."""
+    if isinstance(raw, str):
+        return raw.strip("\x00")
+    if isinstance(raw, (bytes, bytearray)):
+        return bytes(raw).decode("ascii", errors="replace").strip("\x00")
+    try:
+        return b"".join(bytes(c) if isinstance(c, (bytes, bytearray)) else bytes([int(c)])
+                        for c in raw).decode("ascii", errors="replace").strip("\x00")
+    except Exception:
+        return ""
+
+
+def validar_metem(path: Path, esperado: datetime,
+                  template: Path = NAMLIST_WPS_TEMPLATE) -> Tuple[bool, str]:
+    """Abre un met_em con netCDF4 y verifica fecha (Times) y dimensiones del dominio."""
+    import netCDF4
+
+    cfg = leer_namelist_wps(template)
+    with netCDF4.Dataset(str(path), "r") as ds:
+        if "Times" not in ds.variables:
+            return False, "falta variable Times"
+        times = ds.variables["Times"][:]
+        if len(times) != 1:
+            return False, f"Times tiene {len(times)} registros (esperado 1)"
+        stamp = _decodificar_times(times[0])
+        try:
+            ts = datetime.strptime(stamp, "%Y-%m-%d_%H:%M:%S")
+        except ValueError:
+            return False, f"Times no parseable: {stamp!r}"
+        if ts != esperado:
+            return False, f"fecha {ts:%Y-%m-%d_%H:%M:%S} != esperada {esperado:%Y-%m-%d_%H:%M:%S}"
+        for nombre, n in (("Time", 1),
+                          ("west_east", cfg["e_we"] - 1),
+                          ("south_north", cfg["e_sn"] - 1),
+                          ("west_east_stag", cfg["e_we"]),
+                          ("south_north_stag", cfg["e_sn"])):
+            actual = len(ds.dimensions[nombre]) if nombre in ds.dimensions else None
+            if actual != n:
+                return False, f"dimensión {nombre}={actual} != {n}"
+        for attr, clave in (("DX", "dx"), ("DY", "dy")):
+            v = getattr(ds, attr, None)
+            if v is None or abs(float(v) - cfg[clave]) > 1e-3:
+                return False, f"{attr}={v} != {cfg[clave]}"
+    return True, "OK"
+
+
+def propagar_metem(fecha: str, ciclo: str, run_hours: int,
+                   template: Optional[Path] = None,
+                   wps_dir: Optional[Path] = None,
+                   run_dir: Optional[Path] = None) -> int:
+    """Valida todos los met_em del ciclo con netCDF4 antes de copiarlos a real.exe.
+
+    Si falta o es inválido cualquiera de los archivos esperados, lanza ``MetemError``
+    sin copiar ninguno: el GFS no se purga hasta que todos pasen la validación.
+    """
+    template = Path(template or NAMLIST_WPS_TEMPLATE)
+    wps_dir = Path(wps_dir or WPS_DIR)
+    run_dir = Path(run_dir or RUN_DIR)
     start_dt = datetime.strptime(f"{fecha} {ciclo}", "%Y-%m-%d %H")
     end_dt = start_dt + timedelta(hours=run_hours)
-    n = 0
-    for src in sorted(WPS_DIR.glob("met_em.d01.*.nc")):
-        marca = src.name.removeprefix("met_em.d01.").removesuffix(".nc")
-        try:
-            ts = datetime.strptime(marca, "%Y-%m-%d_%H:%M:%S")
-        except ValueError:
+    intervalo_s = _leer_namelist_valor(NAMLIST_BASE, "interval_seconds") or 10800
+    n_esperados = int(round(run_hours * 3600 / intervalo_s)) + 1
+    esperados = [start_dt + timedelta(seconds=k * intervalo_s) for k in range(n_esperados)
+                 if start_dt + timedelta(seconds=k * intervalo_s) <= end_dt]
+
+    errores = []
+    validos = []
+    for ts in esperados:
+        src = wps_dir / f"met_em.d01.{ts:%Y-%m-%d_%H:%M:%S}.nc"
+        if not src.exists():
+            errores.append(f"{src.name}: no existe")
             continue
-        if start_dt <= ts <= end_dt:
-            shutil.copy2(src, RUN_DIR / src.name)
-            n += 1
-    return n
+        ok, motivo = validar_metem(src, ts, template)
+        if not ok:
+            errores.append(f"{src.name}: {motivo}")
+        else:
+            validos.append(src)
+    if errores:
+        raise MetemError("met_em inválidos o faltantes: " + "; ".join(errores))
+
+    run_dir.mkdir(parents=True, exist_ok=True)
+    for src in validos:
+        shutil.copy2(src, run_dir / src.name)
+    logger.info(f"Met_em validados y propagados: {len(validos)}/{len(esperados)}")
+    return len(validos)
+
+
+def verificar_espacio_libre(config_path: Optional[Path] = None,
+                            ruta: Optional[Path] = None,
+                            min_gb: Optional[float] = None) -> Tuple[bool, float, float]:
+    """Exige espacio libre según recursos.espacio_min_gb antes de descargar GFS."""
+    cfg = _cargar_preflight_config(config_path)
+    minimo = float(min_gb if min_gb is not None
+                   else cfg.get("recursos", {}).get("espacio_min_gb", 20.0))
+    libre_gb = shutil.disk_usage(str(ruta or ROOT)).free / (1024 ** 3)
+    return libre_gb >= minimo, libre_gb, minimo
+
+
+def _fecha_nombre_es_vieja(path: Path, patron: re.Pattern, corte: float) -> bool:
+    """Exige que la fecha del nombre sea anterior al corte; nombre no parseable → conservar."""
+    m = patron.match(path.name)
+    if not m:
+        return False
+    try:
+        return datetime.strptime(m.group(1), "%Y-%m-%d_%H:%M:%S").timestamp() < corte
+    except ValueError:
+        return False
+
+
+def aplicar_retencion(config_path: Optional[Path] = None, ahora: Optional[datetime] = None,
+                      dry_run: bool = False, run_dir: Optional[Path] = None,
+                      wps_dir: Optional[Path] = None,
+                      out_base: Optional[Path] = None, keep_gfs: Optional[bool] = None) -> Dict[str, int]:
+    """Borra solo wrfout, met_em y gfs_data viejos según preflight_config.json.
+
+    Seguridad: se borra únicamente si *tanto* el mtime *como* la fecha del nombre son
+    anteriores al corte, la ruta resuelta queda dentro de RUN_DIR, WPS_DIR u OUT_BASE,
+    y no es un symlink. No toca CSV, informes, mapas ni ``outputs/*/corrida_*``.
+    Con ``dry_run=True`` no elimina nada y devuelve cuántos archivos serían alcanzados.
+    """
+    cfg = _cargar_preflight_config(config_path)
+    ret = cfg.get("retencion", {})
+    horas_wrfout = float(ret.get("wrfout_horas", 72))
+    dias_metem = float(ret.get("met_em_dias", 7))
+    dias_gfs = float(ret.get("gfs_dias", 3))
+    ahora = ahora or datetime.now()
+    corte_wrf = ahora.timestamp() - horas_wrfout * 3600
+    corte_met = ahora.timestamp() - dias_metem * 86400
+    corte_gfs = ahora.timestamp() - dias_gfs * 86400
+
+    run_dir = Path(run_dir or RUN_DIR)
+    wps_dir = Path(wps_dir or WPS_DIR)
+    out_base = Path(out_base or OUT_BASE)
+    raices = [r.resolve() for r in (run_dir, wps_dir, out_base)]
+
+    def contenido(path: Path) -> bool:
+        rp = path.resolve()
+        return any(rp.is_relative_to(r) for r in raices)
+
+    candidatos = []
+
+    def recolectar(directorio: Path, patron: str, corte: float, fecha_re: re.Pattern,
+                   tipo: str) -> None:
+        if not directorio.is_dir() or directorio.is_symlink() or not contenido(directorio):
+            return
+        for p in directorio.glob(patron):
+            if not p.is_file() or p.is_symlink() or not contenido(p):
+                continue
+            try:
+                if p.stat().st_mtime >= corte:
+                    continue
+            except OSError:
+                continue
+            if _fecha_nombre_es_vieja(p, fecha_re, corte):
+                candidatos.append((p, tipo))
+
+    recolectar(run_dir, "wrfout*", corte_wrf, FECHA_WRFOUT_RE, "wrfout")
+    if out_base.is_dir() and not out_base.is_symlink():
+        for caso in out_base.iterdir():
+            if caso.name.startswith("corrida_"):
+                continue  # corridas de referencia / especiales, nunca borrar
+            if caso.is_dir() and not caso.is_symlink():
+                recolectar(caso / "nudged", "wrfout*", corte_wrf, FECHA_WRFOUT_RE, "wrfout")
+    # Los met_em de RUN_DIR son copias (no symlinks): se incluyen en la retención.
+    recolectar(wps_dir, "met_em.d01.*.nc", corte_met, FECHA_METEM_RE, "met_em")
+    recolectar(run_dir, "met_em.d01.*.nc", corte_met, FECHA_METEM_RE, "met_em")
+
+    # Restos de gfs_data de corridas fallidas (>3 días), salvo KEEP_GFS=1.
+    conservar_gfs = KEEP_GFS if keep_gfs is None else bool(keep_gfs)
+    dirs_gfs = []
+    gfs_root = wps_dir / "gfs_data"
+    if not conservar_gfs and gfs_root.is_dir() and not gfs_root.is_symlink() and contenido(gfs_root):
+        for d in gfs_root.iterdir():
+            m = FECHA_GFS_DIR_RE.match(d.name)
+            if not m or not d.is_dir() or d.is_symlink() or not contenido(d):
+                continue
+            try:
+                ts = datetime.strptime(m.group(1), "%Y-%m-%d").timestamp()
+                if ts >= corte_gfs or d.stat().st_mtime >= corte_gfs:
+                    continue
+            except (ValueError, OSError):
+                continue
+            dirs_gfs.append(d)
+
+    conteo = {"wrfout": 0, "met_em": 0, "gfs_viejo": 0}
+    for p, tipo in sorted(set(candidatos)):
+        if dry_run:
+            logger.info(f"[DRY] retención: no se borra {p}")
+            conteo[tipo] += 1
+            continue
+        try:
+            p.unlink()
+            conteo[tipo] += 1
+        except OSError as e:
+            logger.warning(f"No se pudo aplicar retención sobre {p}: {e}")
+    for d in sorted(set(dirs_gfs)):
+        if dry_run:
+            logger.info(f"[DRY] retención: no se borra directorio GFS viejo {d}")
+            conteo["gfs_viejo"] += 1
+            continue
+        try:
+            shutil.rmtree(d)
+            conteo["gfs_viejo"] += 1
+        except OSError as e:
+            logger.warning(f"No se pudo aplicar retención sobre {d}: {e}")
+    logger.info(f"Retención {'[DRY] ' if dry_run else ''}: "
+                f"{conteo['wrfout']} wrfout ({horas_wrfout:g} h), "
+                f"{conteo['met_em']} met_em ({dias_metem:g} días), "
+                f"{conteo['gfs_viejo']} gfs_data ({dias_gfs:g} días)")
+    return conteo
+
+
+def limpiar_intermedios_wps(wps_dir: Optional[Path] = None, dry_run: bool = False) -> int:
+    """Borra FILE:* y GRIBFILE.* dentro de WPS_DIR tras validar todos los met_em."""
+    wps_dir = Path(wps_dir or WPS_DIR)
+    if not wps_dir.is_dir() or wps_dir.is_symlink():
+        return 0
+    base = wps_dir.resolve()
+    eliminados = 0
+    for patron in ("FILE:*", "GRIBFILE.*"):
+        for p in wps_dir.glob(patron):
+            if p.is_dir():
+                continue
+            # Los GRIBFILE.* son symlinks: se elimina el enlace, nunca el destino.
+            if not p.is_symlink() and not p.resolve().is_relative_to(base):
+                continue
+            if dry_run:
+                logger.info(f"[DRY] no se borra intermedio WPS: {p}")
+                continue
+            try:
+                p.unlink()
+                eliminados += 1
+            except OSError as e:
+                logger.warning(f"No se pudo borrar intermedio WPS {p}: {e}")
+    if eliminados or dry_run:
+        logger.info(f"Intermedios WPS {'[DRY] ' if dry_run else ''}eliminados: {eliminados}")
+    return eliminados
 
 
 # --------------------------------------------------------------------------
@@ -895,6 +1247,7 @@ def _pipeline(args) -> int:
         return 1
 
     if args.dry_run:
+        aplicar_retencion(dry_run=True)  # informativo: --dry-run nunca borra nada
         gfs = verificar_gfs_completo(fecha, ciclo, run_hours)
         logger.info(f"[DRY] {fecha} {ciclo}Z (t0 {t0:%H}Z, total {run_hours} h): "
                     f"obs csv={cov['dia']} ventana={cov['ventana']} reg / {cov['estaciones']} est "
@@ -958,22 +1311,39 @@ def _pipeline(args) -> int:
         obs_nudge_opt = 0
         estado["obs_nudge_opt"] = 0
 
-    # ---- 3. GFS ----
+    # ---- 3. Retención, espacio y GFS ----
+    # Confirmadas las observaciones, se verifica disponibilidad de GFS y solo entonces
+    # se aplica retención (antes de exigir espacio / descargar): si la corrida va a
+    # abortar por SIN_GFS o SIN_OBS no se borra nada.
     gfs_state = verificar_gfs_completo(fecha, ciclo, run_hours)
     if not gfs_state["completo"]:
         det = f"GFS {ciclo}Z incompleto en {fecha}: faltan f{'/f'.join(str(x) for x in gfs_state['faltantes'])}"
         logger.error(det)
         escribir_informe(caso_dir, {**estado, "estado": "SIN_GFS", "detalle": det})
         return 3
+    aplicar_retencion(dry_run=args.dry_run)
+    hay_espacio, libre_gb, min_gb = verificar_espacio_libre()
+    if not hay_espacio:
+        det = (f"espacio libre insuficiente antes de descargar GFS: {libre_gb:.1f} GB "
+               f"< {min_gb:.1f} GB (recursos.espacio_min_gb)")
+        logger.error(det)
+        escribir_informe(caso_dir, {**estado, "estado": "SIN_ESPACIO", "detalle": det})
+        return 3
     estado["fuente_gfs"] = gfs_state["fuente"] or "aws"
     if not args.skip_wrf:
-        n_gfs = descargar_gfs(fecha, ciclo, run_hours, fuente=estado["fuente_gfs"])
+        try:
+            n_gfs = descargar_gfs(fecha, ciclo, run_hours, fuente=estado["fuente_gfs"])
+        except GFSDescargaError as e:
+            det = f"GFS inválido o incompleto tras los reintentos: {e}"
+            logger.error(det)
+            escribir_informe(caso_dir, {**estado, "estado": "SIN_GFS", "detalle": det})
+            return 3
         esperados = len(gfs_state["fhoras"])
         if n_gfs < esperados:
-            det = f"se descargaron {n_gfs}/{esperados} ficheros GFS"
+            det = f"se descargaron {n_gfs}/{esperados} ficheros GFS válidos"
             logger.error(det)
-            escribir_informe(caso_dir, {**estado, "estado": "FALLIDO", "detalle": f"gfs: {det}"})
-            return 1
+            escribir_informe(caso_dir, {**estado, "estado": "SIN_GFS", "detalle": det})
+            return 3
 
     if args.skip_wrf:
         estado["estado"] = "PREPARADO"
@@ -983,13 +1353,21 @@ def _pipeline(args) -> int:
         return 0
 
     # ---- 4. WPS ----
-    ok_wps, log_wps = ejecutar_wps(fecha, ciclo, run_hours, timeout=args.wps_timeout)
-    if not ok_wps:
-        det = f"WPS falló (ver {log_wps})"
+    try:
+        asegurar_geoem(WPS_DIR, NAMLIST_WPS_TEMPLATE)
+        ok_wps, log_wps = ejecutar_wps(fecha, ciclo, run_hours, timeout=args.wps_timeout)
+        if not ok_wps:
+            det = f"WPS falló (ver {log_wps})"
+            logger.error(det)
+            escribir_informe(caso_dir, {**estado, "estado": "FALLIDO", "detalle": det})
+            return 1
+        confirmar_geoem(WPS_DIR, NAMLIST_WPS_TEMPLATE)
+        n_metem = propagar_metem(fecha, ciclo, run_hours)
+    except (GeoEmError, MetemError) as e:
+        det = f"integridad WPS: {e}"
         logger.error(det)
         escribir_informe(caso_dir, {**estado, "estado": "FALLIDO", "detalle": det})
         return 1
-    n_metem = propagar_metem(fecha, ciclo, run_hours)
     intervalo_s = _leer_namelist_valor(NAMLIST_BASE, "interval_seconds") or 10800
     esperados = int(round(run_hours * 3600 / intervalo_s)) + 1
     if n_metem < esperados:
@@ -997,6 +1375,8 @@ def _pipeline(args) -> int:
         logger.error(det)
         escribir_informe(caso_dir, {**estado, "estado": "FALLIDO", "detalle": det})
         return 1
+    # Intermedios de ungrib y el GFS solo se purgan cuando todos los met_em pasaron la validación.
+    limpiar_intermedios_wps(WPS_DIR, dry_run=args.dry_run)
     if not KEEP_GFS:
         gfs_dir = WPS_DIR / "gfs_data" / f"{fecha}_{ciclo}"
         if gfs_dir.exists():
